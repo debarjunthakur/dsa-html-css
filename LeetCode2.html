@@ -1,0 +1,1876 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carry Chain Machine: LeetCode 2 in pure HTML + CSS</title>
+    <style>
+/* =========== registers (typed integers) =========== */
+@property --ca0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --va0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --da0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --ca1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --va1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --da1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --ca2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --va2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --da2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --ca3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --va3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --da3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --cb0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --vb0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --db0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --cb1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --vb1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --db1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --cb2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --vb2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --db2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --cb3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --vb3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --db3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --p0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --y0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --na0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --nb0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --ea0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --eb0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --s0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --q0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --x0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --o0 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --p1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --y1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --na1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --nb1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --ea1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --eb1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --s1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --q1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --x1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --o1 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --p2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --y2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --na2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --nb2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --ea2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --eb2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --s2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --q2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --x2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --o2 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --p3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --y3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --na3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --nb3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --ea3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --eb3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --s3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --q3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --x3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --o3 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --p4 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --y4 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --na4 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --nb4 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --ea4 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --eb4 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --s4 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --q4 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --x4 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --o4 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --p5 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --y5 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --na5 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --nb5 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --ea5 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --eb5 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --s5 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --q5 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --x5 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --o5 { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --T { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --Pm { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --Ym { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --EAm { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --EBm { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --Sm { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --Om { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --Qm { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --Xm { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --fin { syntax: "<integer>"; inherits: true; initial-value: 0; }
+/* =========== memory: 8 radio groups hold the two lists =========== */
+#a0x:checked ~ .m { --ca0: 0; }
+#a0x:checked ~ .m label[for="a0x"] { background: #000; color: #fff; }
+#a00:checked ~ .m { --ca0: 1; }
+#a00:checked ~ .m label[for="a00"] { background: #000; color: #fff; }
+#a01:checked ~ .m { --ca0: 2; }
+#a01:checked ~ .m label[for="a01"] { background: #000; color: #fff; }
+#a02:checked ~ .m { --ca0: 3; }
+#a02:checked ~ .m label[for="a02"] { background: #000; color: #fff; }
+#a03:checked ~ .m { --ca0: 4; }
+#a03:checked ~ .m label[for="a03"] { background: #000; color: #fff; }
+#a04:checked ~ .m { --ca0: 5; }
+#a04:checked ~ .m label[for="a04"] { background: #000; color: #fff; }
+#a05:checked ~ .m { --ca0: 6; }
+#a05:checked ~ .m label[for="a05"] { background: #000; color: #fff; }
+#a06:checked ~ .m { --ca0: 7; }
+#a06:checked ~ .m label[for="a06"] { background: #000; color: #fff; }
+#a07:checked ~ .m { --ca0: 8; }
+#a07:checked ~ .m label[for="a07"] { background: #000; color: #fff; }
+#a08:checked ~ .m { --ca0: 9; }
+#a08:checked ~ .m label[for="a08"] { background: #000; color: #fff; }
+#a09:checked ~ .m { --ca0: 10; }
+#a09:checked ~ .m label[for="a09"] { background: #000; color: #fff; }
+#a1x:checked ~ .m { --ca1: 0; }
+#a1x:checked ~ .m label[for="a1x"] { background: #000; color: #fff; }
+#a10:checked ~ .m { --ca1: 1; }
+#a10:checked ~ .m label[for="a10"] { background: #000; color: #fff; }
+#a11:checked ~ .m { --ca1: 2; }
+#a11:checked ~ .m label[for="a11"] { background: #000; color: #fff; }
+#a12:checked ~ .m { --ca1: 3; }
+#a12:checked ~ .m label[for="a12"] { background: #000; color: #fff; }
+#a13:checked ~ .m { --ca1: 4; }
+#a13:checked ~ .m label[for="a13"] { background: #000; color: #fff; }
+#a14:checked ~ .m { --ca1: 5; }
+#a14:checked ~ .m label[for="a14"] { background: #000; color: #fff; }
+#a15:checked ~ .m { --ca1: 6; }
+#a15:checked ~ .m label[for="a15"] { background: #000; color: #fff; }
+#a16:checked ~ .m { --ca1: 7; }
+#a16:checked ~ .m label[for="a16"] { background: #000; color: #fff; }
+#a17:checked ~ .m { --ca1: 8; }
+#a17:checked ~ .m label[for="a17"] { background: #000; color: #fff; }
+#a18:checked ~ .m { --ca1: 9; }
+#a18:checked ~ .m label[for="a18"] { background: #000; color: #fff; }
+#a19:checked ~ .m { --ca1: 10; }
+#a19:checked ~ .m label[for="a19"] { background: #000; color: #fff; }
+#a2x:checked ~ .m { --ca2: 0; }
+#a2x:checked ~ .m label[for="a2x"] { background: #000; color: #fff; }
+#a20:checked ~ .m { --ca2: 1; }
+#a20:checked ~ .m label[for="a20"] { background: #000; color: #fff; }
+#a21:checked ~ .m { --ca2: 2; }
+#a21:checked ~ .m label[for="a21"] { background: #000; color: #fff; }
+#a22:checked ~ .m { --ca2: 3; }
+#a22:checked ~ .m label[for="a22"] { background: #000; color: #fff; }
+#a23:checked ~ .m { --ca2: 4; }
+#a23:checked ~ .m label[for="a23"] { background: #000; color: #fff; }
+#a24:checked ~ .m { --ca2: 5; }
+#a24:checked ~ .m label[for="a24"] { background: #000; color: #fff; }
+#a25:checked ~ .m { --ca2: 6; }
+#a25:checked ~ .m label[for="a25"] { background: #000; color: #fff; }
+#a26:checked ~ .m { --ca2: 7; }
+#a26:checked ~ .m label[for="a26"] { background: #000; color: #fff; }
+#a27:checked ~ .m { --ca2: 8; }
+#a27:checked ~ .m label[for="a27"] { background: #000; color: #fff; }
+#a28:checked ~ .m { --ca2: 9; }
+#a28:checked ~ .m label[for="a28"] { background: #000; color: #fff; }
+#a29:checked ~ .m { --ca2: 10; }
+#a29:checked ~ .m label[for="a29"] { background: #000; color: #fff; }
+#a3x:checked ~ .m { --ca3: 0; }
+#a3x:checked ~ .m label[for="a3x"] { background: #000; color: #fff; }
+#a30:checked ~ .m { --ca3: 1; }
+#a30:checked ~ .m label[for="a30"] { background: #000; color: #fff; }
+#a31:checked ~ .m { --ca3: 2; }
+#a31:checked ~ .m label[for="a31"] { background: #000; color: #fff; }
+#a32:checked ~ .m { --ca3: 3; }
+#a32:checked ~ .m label[for="a32"] { background: #000; color: #fff; }
+#a33:checked ~ .m { --ca3: 4; }
+#a33:checked ~ .m label[for="a33"] { background: #000; color: #fff; }
+#a34:checked ~ .m { --ca3: 5; }
+#a34:checked ~ .m label[for="a34"] { background: #000; color: #fff; }
+#a35:checked ~ .m { --ca3: 6; }
+#a35:checked ~ .m label[for="a35"] { background: #000; color: #fff; }
+#a36:checked ~ .m { --ca3: 7; }
+#a36:checked ~ .m label[for="a36"] { background: #000; color: #fff; }
+#a37:checked ~ .m { --ca3: 8; }
+#a37:checked ~ .m label[for="a37"] { background: #000; color: #fff; }
+#a38:checked ~ .m { --ca3: 9; }
+#a38:checked ~ .m label[for="a38"] { background: #000; color: #fff; }
+#a39:checked ~ .m { --ca3: 10; }
+#a39:checked ~ .m label[for="a39"] { background: #000; color: #fff; }
+#b0x:checked ~ .m { --cb0: 0; }
+#b0x:checked ~ .m label[for="b0x"] { background: #000; color: #fff; }
+#b00:checked ~ .m { --cb0: 1; }
+#b00:checked ~ .m label[for="b00"] { background: #000; color: #fff; }
+#b01:checked ~ .m { --cb0: 2; }
+#b01:checked ~ .m label[for="b01"] { background: #000; color: #fff; }
+#b02:checked ~ .m { --cb0: 3; }
+#b02:checked ~ .m label[for="b02"] { background: #000; color: #fff; }
+#b03:checked ~ .m { --cb0: 4; }
+#b03:checked ~ .m label[for="b03"] { background: #000; color: #fff; }
+#b04:checked ~ .m { --cb0: 5; }
+#b04:checked ~ .m label[for="b04"] { background: #000; color: #fff; }
+#b05:checked ~ .m { --cb0: 6; }
+#b05:checked ~ .m label[for="b05"] { background: #000; color: #fff; }
+#b06:checked ~ .m { --cb0: 7; }
+#b06:checked ~ .m label[for="b06"] { background: #000; color: #fff; }
+#b07:checked ~ .m { --cb0: 8; }
+#b07:checked ~ .m label[for="b07"] { background: #000; color: #fff; }
+#b08:checked ~ .m { --cb0: 9; }
+#b08:checked ~ .m label[for="b08"] { background: #000; color: #fff; }
+#b09:checked ~ .m { --cb0: 10; }
+#b09:checked ~ .m label[for="b09"] { background: #000; color: #fff; }
+#b1x:checked ~ .m { --cb1: 0; }
+#b1x:checked ~ .m label[for="b1x"] { background: #000; color: #fff; }
+#b10:checked ~ .m { --cb1: 1; }
+#b10:checked ~ .m label[for="b10"] { background: #000; color: #fff; }
+#b11:checked ~ .m { --cb1: 2; }
+#b11:checked ~ .m label[for="b11"] { background: #000; color: #fff; }
+#b12:checked ~ .m { --cb1: 3; }
+#b12:checked ~ .m label[for="b12"] { background: #000; color: #fff; }
+#b13:checked ~ .m { --cb1: 4; }
+#b13:checked ~ .m label[for="b13"] { background: #000; color: #fff; }
+#b14:checked ~ .m { --cb1: 5; }
+#b14:checked ~ .m label[for="b14"] { background: #000; color: #fff; }
+#b15:checked ~ .m { --cb1: 6; }
+#b15:checked ~ .m label[for="b15"] { background: #000; color: #fff; }
+#b16:checked ~ .m { --cb1: 7; }
+#b16:checked ~ .m label[for="b16"] { background: #000; color: #fff; }
+#b17:checked ~ .m { --cb1: 8; }
+#b17:checked ~ .m label[for="b17"] { background: #000; color: #fff; }
+#b18:checked ~ .m { --cb1: 9; }
+#b18:checked ~ .m label[for="b18"] { background: #000; color: #fff; }
+#b19:checked ~ .m { --cb1: 10; }
+#b19:checked ~ .m label[for="b19"] { background: #000; color: #fff; }
+#b2x:checked ~ .m { --cb2: 0; }
+#b2x:checked ~ .m label[for="b2x"] { background: #000; color: #fff; }
+#b20:checked ~ .m { --cb2: 1; }
+#b20:checked ~ .m label[for="b20"] { background: #000; color: #fff; }
+#b21:checked ~ .m { --cb2: 2; }
+#b21:checked ~ .m label[for="b21"] { background: #000; color: #fff; }
+#b22:checked ~ .m { --cb2: 3; }
+#b22:checked ~ .m label[for="b22"] { background: #000; color: #fff; }
+#b23:checked ~ .m { --cb2: 4; }
+#b23:checked ~ .m label[for="b23"] { background: #000; color: #fff; }
+#b24:checked ~ .m { --cb2: 5; }
+#b24:checked ~ .m label[for="b24"] { background: #000; color: #fff; }
+#b25:checked ~ .m { --cb2: 6; }
+#b25:checked ~ .m label[for="b25"] { background: #000; color: #fff; }
+#b26:checked ~ .m { --cb2: 7; }
+#b26:checked ~ .m label[for="b26"] { background: #000; color: #fff; }
+#b27:checked ~ .m { --cb2: 8; }
+#b27:checked ~ .m label[for="b27"] { background: #000; color: #fff; }
+#b28:checked ~ .m { --cb2: 9; }
+#b28:checked ~ .m label[for="b28"] { background: #000; color: #fff; }
+#b29:checked ~ .m { --cb2: 10; }
+#b29:checked ~ .m label[for="b29"] { background: #000; color: #fff; }
+#b3x:checked ~ .m { --cb3: 0; }
+#b3x:checked ~ .m label[for="b3x"] { background: #000; color: #fff; }
+#b30:checked ~ .m { --cb3: 1; }
+#b30:checked ~ .m label[for="b30"] { background: #000; color: #fff; }
+#b31:checked ~ .m { --cb3: 2; }
+#b31:checked ~ .m label[for="b31"] { background: #000; color: #fff; }
+#b32:checked ~ .m { --cb3: 3; }
+#b32:checked ~ .m label[for="b32"] { background: #000; color: #fff; }
+#b33:checked ~ .m { --cb3: 4; }
+#b33:checked ~ .m label[for="b33"] { background: #000; color: #fff; }
+#b34:checked ~ .m { --cb3: 5; }
+#b34:checked ~ .m label[for="b34"] { background: #000; color: #fff; }
+#b35:checked ~ .m { --cb3: 6; }
+#b35:checked ~ .m label[for="b35"] { background: #000; color: #fff; }
+#b36:checked ~ .m { --cb3: 7; }
+#b36:checked ~ .m label[for="b36"] { background: #000; color: #fff; }
+#b37:checked ~ .m { --cb3: 8; }
+#b37:checked ~ .m label[for="b37"] { background: #000; color: #fff; }
+#b38:checked ~ .m { --cb3: 9; }
+#b38:checked ~ .m label[for="b38"] { background: #000; color: #fff; }
+#b39:checked ~ .m { --cb3: 10; }
+#b39:checked ~ .m label[for="b39"] { background: #000; color: #fff; }
+/* =========== ALU: 6 unrolled copies of one loop iteration + clock multiplexer =========== */
+.m {
+--va0: calc(1 * clamp(0, var(--ca0), 1));
+--da0: calc(var(--va0) * (var(--ca0) - 1));
+--va1: calc(var(--va0) * clamp(0, var(--ca1), 1));
+--da1: calc(var(--va1) * (var(--ca1) - 1));
+--va2: calc(var(--va1) * clamp(0, var(--ca2), 1));
+--da2: calc(var(--va2) * (var(--ca2) - 1));
+--va3: calc(var(--va2) * clamp(0, var(--ca3), 1));
+--da3: calc(var(--va3) * (var(--ca3) - 1));
+--vb0: calc(1 * clamp(0, var(--cb0), 1));
+--db0: calc(var(--vb0) * (var(--cb0) - 1));
+--vb1: calc(var(--vb0) * clamp(0, var(--cb1), 1));
+--db1: calc(var(--vb1) * (var(--cb1) - 1));
+--vb2: calc(var(--vb1) * clamp(0, var(--cb2), 1));
+--db2: calc(var(--vb2) * (var(--cb2) - 1));
+--vb3: calc(var(--vb2) * clamp(0, var(--cb3), 1));
+--db3: calc(var(--vb3) * (var(--cb3) - 1));
+--p0: 0;
+--y0: 0;
+--na0: calc((1 - min(1, max((var(--p0)) - (0), (0) - (var(--p0))))) * var(--va0) + (1 - min(1, max((var(--p0)) - (1), (1) - (var(--p0))))) * var(--va1) + (1 - min(1, max((var(--p0)) - (2), (2) - (var(--p0))))) * var(--va2) + (1 - min(1, max((var(--p0)) - (3), (3) - (var(--p0))))) * var(--va3));
+--nb0: calc((1 - min(1, max((var(--p0)) - (0), (0) - (var(--p0))))) * var(--vb0) + (1 - min(1, max((var(--p0)) - (1), (1) - (var(--p0))))) * var(--vb1) + (1 - min(1, max((var(--p0)) - (2), (2) - (var(--p0))))) * var(--vb2) + (1 - min(1, max((var(--p0)) - (3), (3) - (var(--p0))))) * var(--vb3));
+--ea0: calc((1 - min(1, max((var(--p0)) - (0), (0) - (var(--p0))))) * var(--da0) + (1 - min(1, max((var(--p0)) - (1), (1) - (var(--p0))))) * var(--da1) + (1 - min(1, max((var(--p0)) - (2), (2) - (var(--p0))))) * var(--da2) + (1 - min(1, max((var(--p0)) - (3), (3) - (var(--p0))))) * var(--da3));
+--eb0: calc((1 - min(1, max((var(--p0)) - (0), (0) - (var(--p0))))) * var(--db0) + (1 - min(1, max((var(--p0)) - (1), (1) - (var(--p0))))) * var(--db1) + (1 - min(1, max((var(--p0)) - (2), (2) - (var(--p0))))) * var(--db2) + (1 - min(1, max((var(--p0)) - (3), (3) - (var(--p0))))) * var(--db3));
+--x0: calc(1 - min(1, var(--na0) + var(--nb0) + var(--y0)));
+--s0: calc(var(--ea0) + var(--eb0) + var(--y0));
+--q0: clamp(0, var(--s0) - 9, 1);
+--o0: calc(var(--s0) - 10 * var(--q0));
+--p1: calc(var(--p0) + 1 - var(--x0));
+--y1: calc((1 - var(--x0)) * var(--q0));
+--na1: calc((1 - min(1, max((var(--p1)) - (0), (0) - (var(--p1))))) * var(--va0) + (1 - min(1, max((var(--p1)) - (1), (1) - (var(--p1))))) * var(--va1) + (1 - min(1, max((var(--p1)) - (2), (2) - (var(--p1))))) * var(--va2) + (1 - min(1, max((var(--p1)) - (3), (3) - (var(--p1))))) * var(--va3));
+--nb1: calc((1 - min(1, max((var(--p1)) - (0), (0) - (var(--p1))))) * var(--vb0) + (1 - min(1, max((var(--p1)) - (1), (1) - (var(--p1))))) * var(--vb1) + (1 - min(1, max((var(--p1)) - (2), (2) - (var(--p1))))) * var(--vb2) + (1 - min(1, max((var(--p1)) - (3), (3) - (var(--p1))))) * var(--vb3));
+--ea1: calc((1 - min(1, max((var(--p1)) - (0), (0) - (var(--p1))))) * var(--da0) + (1 - min(1, max((var(--p1)) - (1), (1) - (var(--p1))))) * var(--da1) + (1 - min(1, max((var(--p1)) - (2), (2) - (var(--p1))))) * var(--da2) + (1 - min(1, max((var(--p1)) - (3), (3) - (var(--p1))))) * var(--da3));
+--eb1: calc((1 - min(1, max((var(--p1)) - (0), (0) - (var(--p1))))) * var(--db0) + (1 - min(1, max((var(--p1)) - (1), (1) - (var(--p1))))) * var(--db1) + (1 - min(1, max((var(--p1)) - (2), (2) - (var(--p1))))) * var(--db2) + (1 - min(1, max((var(--p1)) - (3), (3) - (var(--p1))))) * var(--db3));
+--x1: calc(1 - min(1, var(--na1) + var(--nb1) + var(--y1)));
+--s1: calc(var(--ea1) + var(--eb1) + var(--y1));
+--q1: clamp(0, var(--s1) - 9, 1);
+--o1: calc(var(--s1) - 10 * var(--q1));
+--p2: calc(var(--p1) + 1 - var(--x1));
+--y2: calc((1 - var(--x1)) * var(--q1));
+--na2: calc((1 - min(1, max((var(--p2)) - (0), (0) - (var(--p2))))) * var(--va0) + (1 - min(1, max((var(--p2)) - (1), (1) - (var(--p2))))) * var(--va1) + (1 - min(1, max((var(--p2)) - (2), (2) - (var(--p2))))) * var(--va2) + (1 - min(1, max((var(--p2)) - (3), (3) - (var(--p2))))) * var(--va3));
+--nb2: calc((1 - min(1, max((var(--p2)) - (0), (0) - (var(--p2))))) * var(--vb0) + (1 - min(1, max((var(--p2)) - (1), (1) - (var(--p2))))) * var(--vb1) + (1 - min(1, max((var(--p2)) - (2), (2) - (var(--p2))))) * var(--vb2) + (1 - min(1, max((var(--p2)) - (3), (3) - (var(--p2))))) * var(--vb3));
+--ea2: calc((1 - min(1, max((var(--p2)) - (0), (0) - (var(--p2))))) * var(--da0) + (1 - min(1, max((var(--p2)) - (1), (1) - (var(--p2))))) * var(--da1) + (1 - min(1, max((var(--p2)) - (2), (2) - (var(--p2))))) * var(--da2) + (1 - min(1, max((var(--p2)) - (3), (3) - (var(--p2))))) * var(--da3));
+--eb2: calc((1 - min(1, max((var(--p2)) - (0), (0) - (var(--p2))))) * var(--db0) + (1 - min(1, max((var(--p2)) - (1), (1) - (var(--p2))))) * var(--db1) + (1 - min(1, max((var(--p2)) - (2), (2) - (var(--p2))))) * var(--db2) + (1 - min(1, max((var(--p2)) - (3), (3) - (var(--p2))))) * var(--db3));
+--x2: calc(1 - min(1, var(--na2) + var(--nb2) + var(--y2)));
+--s2: calc(var(--ea2) + var(--eb2) + var(--y2));
+--q2: clamp(0, var(--s2) - 9, 1);
+--o2: calc(var(--s2) - 10 * var(--q2));
+--p3: calc(var(--p2) + 1 - var(--x2));
+--y3: calc((1 - var(--x2)) * var(--q2));
+--na3: calc((1 - min(1, max((var(--p3)) - (0), (0) - (var(--p3))))) * var(--va0) + (1 - min(1, max((var(--p3)) - (1), (1) - (var(--p3))))) * var(--va1) + (1 - min(1, max((var(--p3)) - (2), (2) - (var(--p3))))) * var(--va2) + (1 - min(1, max((var(--p3)) - (3), (3) - (var(--p3))))) * var(--va3));
+--nb3: calc((1 - min(1, max((var(--p3)) - (0), (0) - (var(--p3))))) * var(--vb0) + (1 - min(1, max((var(--p3)) - (1), (1) - (var(--p3))))) * var(--vb1) + (1 - min(1, max((var(--p3)) - (2), (2) - (var(--p3))))) * var(--vb2) + (1 - min(1, max((var(--p3)) - (3), (3) - (var(--p3))))) * var(--vb3));
+--ea3: calc((1 - min(1, max((var(--p3)) - (0), (0) - (var(--p3))))) * var(--da0) + (1 - min(1, max((var(--p3)) - (1), (1) - (var(--p3))))) * var(--da1) + (1 - min(1, max((var(--p3)) - (2), (2) - (var(--p3))))) * var(--da2) + (1 - min(1, max((var(--p3)) - (3), (3) - (var(--p3))))) * var(--da3));
+--eb3: calc((1 - min(1, max((var(--p3)) - (0), (0) - (var(--p3))))) * var(--db0) + (1 - min(1, max((var(--p3)) - (1), (1) - (var(--p3))))) * var(--db1) + (1 - min(1, max((var(--p3)) - (2), (2) - (var(--p3))))) * var(--db2) + (1 - min(1, max((var(--p3)) - (3), (3) - (var(--p3))))) * var(--db3));
+--x3: calc(1 - min(1, var(--na3) + var(--nb3) + var(--y3)));
+--s3: calc(var(--ea3) + var(--eb3) + var(--y3));
+--q3: clamp(0, var(--s3) - 9, 1);
+--o3: calc(var(--s3) - 10 * var(--q3));
+--p4: calc(var(--p3) + 1 - var(--x3));
+--y4: calc((1 - var(--x3)) * var(--q3));
+--na4: calc((1 - min(1, max((var(--p4)) - (0), (0) - (var(--p4))))) * var(--va0) + (1 - min(1, max((var(--p4)) - (1), (1) - (var(--p4))))) * var(--va1) + (1 - min(1, max((var(--p4)) - (2), (2) - (var(--p4))))) * var(--va2) + (1 - min(1, max((var(--p4)) - (3), (3) - (var(--p4))))) * var(--va3));
+--nb4: calc((1 - min(1, max((var(--p4)) - (0), (0) - (var(--p4))))) * var(--vb0) + (1 - min(1, max((var(--p4)) - (1), (1) - (var(--p4))))) * var(--vb1) + (1 - min(1, max((var(--p4)) - (2), (2) - (var(--p4))))) * var(--vb2) + (1 - min(1, max((var(--p4)) - (3), (3) - (var(--p4))))) * var(--vb3));
+--ea4: calc((1 - min(1, max((var(--p4)) - (0), (0) - (var(--p4))))) * var(--da0) + (1 - min(1, max((var(--p4)) - (1), (1) - (var(--p4))))) * var(--da1) + (1 - min(1, max((var(--p4)) - (2), (2) - (var(--p4))))) * var(--da2) + (1 - min(1, max((var(--p4)) - (3), (3) - (var(--p4))))) * var(--da3));
+--eb4: calc((1 - min(1, max((var(--p4)) - (0), (0) - (var(--p4))))) * var(--db0) + (1 - min(1, max((var(--p4)) - (1), (1) - (var(--p4))))) * var(--db1) + (1 - min(1, max((var(--p4)) - (2), (2) - (var(--p4))))) * var(--db2) + (1 - min(1, max((var(--p4)) - (3), (3) - (var(--p4))))) * var(--db3));
+--x4: calc(1 - min(1, var(--na4) + var(--nb4) + var(--y4)));
+--s4: calc(var(--ea4) + var(--eb4) + var(--y4));
+--q4: clamp(0, var(--s4) - 9, 1);
+--o4: calc(var(--s4) - 10 * var(--q4));
+--p5: calc(var(--p4) + 1 - var(--x4));
+--y5: calc((1 - var(--x4)) * var(--q4));
+--na5: calc((1 - min(1, max((var(--p5)) - (0), (0) - (var(--p5))))) * var(--va0) + (1 - min(1, max((var(--p5)) - (1), (1) - (var(--p5))))) * var(--va1) + (1 - min(1, max((var(--p5)) - (2), (2) - (var(--p5))))) * var(--va2) + (1 - min(1, max((var(--p5)) - (3), (3) - (var(--p5))))) * var(--va3));
+--nb5: calc((1 - min(1, max((var(--p5)) - (0), (0) - (var(--p5))))) * var(--vb0) + (1 - min(1, max((var(--p5)) - (1), (1) - (var(--p5))))) * var(--vb1) + (1 - min(1, max((var(--p5)) - (2), (2) - (var(--p5))))) * var(--vb2) + (1 - min(1, max((var(--p5)) - (3), (3) - (var(--p5))))) * var(--vb3));
+--ea5: calc((1 - min(1, max((var(--p5)) - (0), (0) - (var(--p5))))) * var(--da0) + (1 - min(1, max((var(--p5)) - (1), (1) - (var(--p5))))) * var(--da1) + (1 - min(1, max((var(--p5)) - (2), (2) - (var(--p5))))) * var(--da2) + (1 - min(1, max((var(--p5)) - (3), (3) - (var(--p5))))) * var(--da3));
+--eb5: calc((1 - min(1, max((var(--p5)) - (0), (0) - (var(--p5))))) * var(--db0) + (1 - min(1, max((var(--p5)) - (1), (1) - (var(--p5))))) * var(--db1) + (1 - min(1, max((var(--p5)) - (2), (2) - (var(--p5))))) * var(--db2) + (1 - min(1, max((var(--p5)) - (3), (3) - (var(--p5))))) * var(--db3));
+--x5: calc(1 - min(1, var(--na5) + var(--nb5) + var(--y5)));
+--s5: calc(var(--ea5) + var(--eb5) + var(--y5));
+--q5: clamp(0, var(--s5) - 9, 1);
+--o5: calc(var(--s5) - 10 * var(--q5));
+--Pm: calc((1 - min(1, max((var(--T)) - (0), (0) - (var(--T))))) * var(--p0) + (1 - min(1, max((var(--T)) - (1), (1) - (var(--T))))) * var(--p1) + (1 - min(1, max((var(--T)) - (2), (2) - (var(--T))))) * var(--p2) + (1 - min(1, max((var(--T)) - (3), (3) - (var(--T))))) * var(--p3) + (1 - min(1, max((var(--T)) - (4), (4) - (var(--T))))) * var(--p4) + (1 - min(1, max((var(--T)) - (5), (5) - (var(--T))))) * var(--p5));
+--Ym: calc((1 - min(1, max((var(--T)) - (0), (0) - (var(--T))))) * var(--y0) + (1 - min(1, max((var(--T)) - (1), (1) - (var(--T))))) * var(--y1) + (1 - min(1, max((var(--T)) - (2), (2) - (var(--T))))) * var(--y2) + (1 - min(1, max((var(--T)) - (3), (3) - (var(--T))))) * var(--y3) + (1 - min(1, max((var(--T)) - (4), (4) - (var(--T))))) * var(--y4) + (1 - min(1, max((var(--T)) - (5), (5) - (var(--T))))) * var(--y5));
+--EAm: calc((1 - min(1, max((var(--T)) - (0), (0) - (var(--T))))) * var(--ea0) + (1 - min(1, max((var(--T)) - (1), (1) - (var(--T))))) * var(--ea1) + (1 - min(1, max((var(--T)) - (2), (2) - (var(--T))))) * var(--ea2) + (1 - min(1, max((var(--T)) - (3), (3) - (var(--T))))) * var(--ea3) + (1 - min(1, max((var(--T)) - (4), (4) - (var(--T))))) * var(--ea4) + (1 - min(1, max((var(--T)) - (5), (5) - (var(--T))))) * var(--ea5));
+--EBm: calc((1 - min(1, max((var(--T)) - (0), (0) - (var(--T))))) * var(--eb0) + (1 - min(1, max((var(--T)) - (1), (1) - (var(--T))))) * var(--eb1) + (1 - min(1, max((var(--T)) - (2), (2) - (var(--T))))) * var(--eb2) + (1 - min(1, max((var(--T)) - (3), (3) - (var(--T))))) * var(--eb3) + (1 - min(1, max((var(--T)) - (4), (4) - (var(--T))))) * var(--eb4) + (1 - min(1, max((var(--T)) - (5), (5) - (var(--T))))) * var(--eb5));
+--Sm: calc((1 - min(1, max((var(--T)) - (0), (0) - (var(--T))))) * var(--s0) + (1 - min(1, max((var(--T)) - (1), (1) - (var(--T))))) * var(--s1) + (1 - min(1, max((var(--T)) - (2), (2) - (var(--T))))) * var(--s2) + (1 - min(1, max((var(--T)) - (3), (3) - (var(--T))))) * var(--s3) + (1 - min(1, max((var(--T)) - (4), (4) - (var(--T))))) * var(--s4) + (1 - min(1, max((var(--T)) - (5), (5) - (var(--T))))) * var(--s5));
+--Om: calc((1 - min(1, max((var(--T)) - (0), (0) - (var(--T))))) * var(--o0) + (1 - min(1, max((var(--T)) - (1), (1) - (var(--T))))) * var(--o1) + (1 - min(1, max((var(--T)) - (2), (2) - (var(--T))))) * var(--o2) + (1 - min(1, max((var(--T)) - (3), (3) - (var(--T))))) * var(--o3) + (1 - min(1, max((var(--T)) - (4), (4) - (var(--T))))) * var(--o4) + (1 - min(1, max((var(--T)) - (5), (5) - (var(--T))))) * var(--o5));
+--Qm: calc((1 - min(1, max((var(--T)) - (0), (0) - (var(--T))))) * var(--q0) + (1 - min(1, max((var(--T)) - (1), (1) - (var(--T))))) * var(--q1) + (1 - min(1, max((var(--T)) - (2), (2) - (var(--T))))) * var(--q2) + (1 - min(1, max((var(--T)) - (3), (3) - (var(--T))))) * var(--q3) + (1 - min(1, max((var(--T)) - (4), (4) - (var(--T))))) * var(--q4) + (1 - min(1, max((var(--T)) - (5), (5) - (var(--T))))) * var(--q5));
+--Xm: calc((1 - min(1, max((var(--T)) - (0), (0) - (var(--T))))) * var(--x0) + (1 - min(1, max((var(--T)) - (1), (1) - (var(--T))))) * var(--x1) + (1 - min(1, max((var(--T)) - (2), (2) - (var(--T))))) * var(--x2) + (1 - min(1, max((var(--T)) - (3), (3) - (var(--T))))) * var(--x3) + (1 - min(1, max((var(--T)) - (4), (4) - (var(--T))))) * var(--x4) + (1 - min(1, max((var(--T)) - (5), (5) - (var(--T))))) * var(--x5));
+--fin: calc((1 - var(--x0)) + (1 - var(--x1)) + (1 - var(--x2)) + (1 - var(--x3)) + (1 - var(--x4)) + (1 - var(--x5)));
+}
+/* =========== clock =========== */
+@keyframes clock { from { --T: 0; } to { --T: 5; } }
+#run:checked ~ .m { animation: clock 6s steps(6, jump-none) forwards; }
+#pause:checked ~ .m { animation-play-state: paused; }
+/* =========== look: black and white only =========== */
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: #fff;
+        color: #000;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.6 Georgia,
+          "Times New Roman",
+          serif;
+      }
+      /* fixed, not absolute: clicking a label focuses its hidden input, and a fixed input is always
+   on screen, so the browser never scrolls the page to reach it */
+      input[type="radio"],
+      input[type="checkbox"] {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .wrap {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 40px 22px 80px;
+      }
+      /* ---- navbar: two radio "tabs", zero JS ---- */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #fff;
+        border-bottom: 2px solid #000;
+      }
+      .nav .in {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 0 22px;
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        height: 54px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        font:
+          700 13px/1 ui-monospace,
+          Menlo,
+          monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .brand i {
+        font-style: normal;
+        border: 2px solid #000;
+        padding: 3px 6px;
+        margin-right: 10px;
+      }
+      .tabs {
+        display: flex;
+      }
+      .tabs label {
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        cursor: pointer;
+        user-select: none;
+        border-left: 2px solid #000;
+        font:
+          700 13px/1 ui-monospace,
+          Menlo,
+          monospace;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .tabs label:last-child {
+        border-right: 2px solid #000;
+      }
+      .tabs label:hover {
+        text-decoration: underline;
+      }
+      #tab1:checked ~ .m label[for="tab1"],
+      #tab2:checked ~ .m label[for="tab2"] {
+        background: #000;
+        color: #fff;
+        text-decoration: none;
+      }
+      #tab1:checked ~ .m .p2,
+      #tab2:checked ~ .m .p1 {
+        display: none;
+      }
+      @media (max-width: 560px) {
+        .brand span {
+          display: none;
+        }
+        .tabs label {
+          padding: 0 14px;
+        }
+      }
+      .toc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: -20px 0 34px;
+      }
+      .p2 section {
+        scroll-margin-top: 64px;
+      }
+      .toc a {
+        color: #000;
+        text-decoration: none;
+      }
+      .toc a:hover {
+        background: #000;
+        color: #fff;
+      }
+      .toc a {
+        border: 1px solid #000;
+        padding: 3px 8px;
+        font:
+          12px/1.4 ui-monospace,
+          Menlo,
+          monospace;
+      }
+      .p2 pre {
+        font-size: 12.5px;
+      }
+      .p2 h3 {
+        font:
+          700 17px/1.3 Georgia,
+          serif;
+        margin: 22px 0 8px;
+      }
+      .p2 ul,
+      .p2 ol {
+        margin: 0 0 12px;
+        padding-left: 22px;
+      }
+      .p2 li {
+        margin: 4px 0;
+      }
+      .flow {
+        counter-reset: none;
+      }
+      .flow li {
+        margin: 8px 0;
+        padding-left: 4px;
+      }
+      .p2 table td:first-child {
+        white-space: nowrap;
+      }
+      @media (max-width: 640px) {
+        .p2 table td:first-child {
+          white-space: normal;
+        }
+        .p2 table {
+          font-size: 13.5px;
+        }
+      }
+      .p2 h2 code {
+        border: 0;
+        padding: 0;
+        font-size: inherit;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      .mono,
+      code,
+      pre,
+      .cell,
+      .marks,
+      .row,
+      .ed,
+      .btn,
+      .stat {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      h1 {
+        font-size: 30px;
+        line-height: 1.2;
+        margin: 0 0 6px;
+      }
+      .kicker {
+        font:
+          12px/1 ui-monospace,
+          Menlo,
+          monospace;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .lede {
+        margin: 0 0 40px;
+        font-style: italic;
+      }
+      section {
+        border-top: 2px solid #000;
+        padding: 22px 0 30px;
+      }
+      h2 {
+        font:
+          700 13px/1 ui-monospace,
+          Menlo,
+          monospace;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        margin: 0 0 16px;
+      }
+      h2 span {
+        display: inline-block;
+        border: 2px solid #000;
+        padding: 4px 7px;
+        margin-right: 10px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      code {
+        font-size: 14px;
+        border: 1px solid #000;
+        padding: 0 4px;
+      }
+      pre {
+        font-size: 13.5px;
+        line-height: 1.55;
+        border: 2px solid #000;
+        padding: 14px 16px;
+        overflow-x: auto;
+        margin: 14px 0;
+      }
+      pre code {
+        border: 0;
+        padding: 0;
+      }
+      .ex {
+        border-left: 4px solid #000;
+        padding: 4px 0 4px 14px;
+        margin: 12px 0;
+        font-size: 15px;
+      }
+      .ex b {
+        font-family: ui-monospace, Menlo, monospace;
+        font-weight: 700;
+      }
+      dl {
+        margin: 0;
+      }
+      dt {
+        font-weight: 700;
+        margin-top: 14px;
+      }
+      dd {
+        margin: 2px 0 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        margin: 8px 0 14px;
+      }
+      th,
+      td {
+        border: 1px solid #000;
+        padding: 7px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #000;
+        color: #fff;
+        font:
+          700 12px/1.3 ui-monospace,
+          Menlo,
+          monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      /* ---- editor ---- */
+      .ed {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 6px 0 4px;
+      }
+      .col {
+        display: flex;
+        flex-direction: column;
+        border: 2px solid #000;
+      }
+      .col .idx {
+        font-size: 11px;
+        text-align: center;
+        border-bottom: 2px solid #000;
+        padding: 2px 0;
+      }
+      .col label {
+        width: 40px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        user-select: none;
+        font-size: 15px;
+      }
+      .col label:hover {
+        text-decoration: underline;
+      }
+      .hint {
+        font-size: 14px;
+        font-style: italic;
+        margin: 6px 0 18px;
+      }
+
+      /* ---- controls ---- */
+      .ctl {
+        display: flex;
+        gap: 10px;
+        margin: 0 0 20px;
+      }
+      .btn {
+        border: 2px solid #000;
+        padding: 8px 16px;
+        cursor: pointer;
+        user-select: none;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        box-shadow: 3px 3px 0 #000;
+      }
+      .btn:active {
+        translate: 2px 2px;
+        box-shadow: 1px 1px 0 #000;
+      }
+      .btn span {
+        display: none;
+      }
+      #run:not(:checked) ~ .m .run-off,
+      #run:checked ~ .m .run-on,
+      #pause:not(:checked) ~ .m .p-off,
+      #pause:checked ~ .m .p-on {
+        display: inline;
+      }
+      #run:not(:checked) ~ .m .pbtn {
+        visibility: hidden;
+      }
+      /* nothing left to pause once the algorithm is done: scale(0) hides it and can't be clicked */
+      .pbtn {
+        scale: calc(1 - var(--Xm));
+      }
+
+      
+
+/* ---- machine ---- */
+.live { border: 2px solid #000; padding: 20px; box-shadow: 6px 6px 0 #000; }
+.marks { display: grid; font-size: 14px; font-weight: 700; text-align: center; height: 22px; }
+.cell {
+  height: 52px; display: grid; place-items: center; font-size: 22px; font-weight: 700;
+  border: 2px solid #000;
+  background: color-mix(in srgb, #000 calc(var(--in) * 100%), #fff);
+  color: color-mix(in srgb, #fff calc(var(--in) * 100%), #000);
+  outline: calc(var(--atr) * 3px) dashed #000; outline-offset: 3px;
+  box-shadow: inset 0 0 0 calc(var(--pk, 0) * 4px) #fff;
+  counter-reset: ch var(--C);
+}
+.cell::before { content: counter(ch); }
+.cell.end { border-style: dotted; font-size: 11px; font-weight: 400; }
+.cell.end::before { content: "end"; }
+.stat { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 22px; border: 2px solid #000; }
+.stat div { padding: 8px 12px; border-right: 2px solid #000; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.stat div:last-child { border-right: 0; }
+.stat b { display: block; font-size: 26px; letter-spacing: 0; text-transform: none; }
+.say { display: grid; margin-top: 14px; font-size: 15px; min-height: 26px; }
+.say > div { grid-area: 1 / 1; }
+.say .d { font-weight: 700; }
+.say .c { font-family: ui-monospace, Menlo, monospace; font-weight: 700; }
+.answer { margin-top: 16px; border: 2px solid #000; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+.answer .k { font: 700 12px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+.answer .v { font: 700 30px/1 ui-monospace, Menlo, monospace; }
+.answer .wait { font: 13px ui-monospace, Menlo, monospace; opacity: calc(1 - var(--Xm)); }
+.answer .wait span { display: none; }
+.answer .vv { display: grid; justify-items: end; }
+.answer .vv > .wait, .answer .vv > .v { grid-area: 1 / 1; }
+.answer .f { font: 12px ui-monospace, Menlo, monospace; opacity: var(--Xm); text-align: right; margin-top: 4px; }
+.answer .f::before { content: "finished in " counter(f) " steps"; }
+.trace { margin-top: 26px; border: 2px solid #000; }
+.th, .row { display: grid; align-items: center; font-size: 13px; }
+.th { background: #000; color: #fff; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; height: 30px; }
+.th > *, .row > * { padding: 0 10px; }
+.row {
+  height: calc(var(--show) * 32px); overflow: hidden;
+  border-top: calc(var(--show) * 1px) solid #000;
+}
+.row .cell { height: 20px; font-size: 12px; border-width: 1px; outline: 0; box-shadow: inset 0 0 0 calc(var(--pk, 0) * 2px) #fff; }
+.row .act, .row .bb { display: grid; }
+.row .act i, .row .bb i { grid-area: 1 / 1; font-style: normal; }
+.row .bb { font-weight: 700; }
+/* nothing left to pause once the algorithm is done: scale(0) hides it and can't be clicked */
+.pbtn { scale: calc(1 - var(--Xm)); }
+code.nw { white-space: nowrap; }
+
+
+.live { --P: var(--Pm); --Y: var(--Ym); --EA: var(--EAm); --EB: var(--EBm); --S: var(--Sm); --O: var(--Om); --Q: var(--Qm); --X: var(--Xm); }
+.tape, .marks { grid-template-columns: 38px repeat(5, 52px); gap: 6px; }
+.tape { display: grid; row-gap: 8px; }
+.marks span { opacity: calc(1 - min(1, max(var(--j) - var(--P), var(--P) - var(--j)))); }
+.marks span::before { content: "▼ "; }
+.ln { display: grid; place-items: center start; font: 700 13px ui-monospace, Menlo, monospace; letter-spacing: 0.06em; }
+.sep { grid-column: 1 / -1; border-top: 2px solid #000; }
+.cell {
+  --in: calc(clamp(0, var(--P) - var(--j), 1) * var(--N));
+  --atr: calc((1 - min(1, max(var(--j) - var(--P), var(--P) - var(--j)))) * (1 - var(--X)));
+  opacity: calc(0.45 + 0.55 * var(--N));
+}
+.cell::before { grid-area: 1 / 1; opacity: var(--N); }
+.cell::after { content: "∅"; grid-area: 1 / 1; opacity: calc(1 - var(--N)); }
+.cell.oc { --in: var(--N); }
+.cell.oc::after, .row .cell::after { content: "·"; }
+.cell.end { --in: 0; opacity: 1; }
+.cell.end::after { content: none; }
+.stat { counter-reset: t var(--T) p var(--P) y var(--Y) s var(--S); }
+.s-t b::before { content: counter(t); }
+.s-p b::before { content: counter(p); }
+.s-y b::before { content: counter(y); }
+.s-s b { opacity: calc(1 - var(--X)); }
+.s-s b::before { content: counter(s); }
+.say { counter-reset: ea var(--EA) eb var(--EB) y var(--Y) s var(--S) o var(--O) q var(--Q); }
+.say .e { opacity: calc(1 - var(--X)); }
+.say .d { opacity: var(--X); }
+.say .ea::before { content: counter(ea); }
+.say .eb::before { content: counter(eb); }
+.say .y::before { content: counter(y); }
+.say .s::before { content: counter(s); }
+.say .o::before { content: counter(o); }
+.say .q::before { content: counter(q); }
+.answer .v { opacity: var(--Xm); }
+.answer .v span { font-size: calc(var(--vis) * 1em); }
+.answer .od::before { content: counter(d); }
+.answer .od.c::before { content: ", " counter(d); }
+.answer { counter-reset: f var(--fin); }
+.th, .row { grid-template-columns: 40px 140px 1fr 124px; }
+.row { counter-reset: p var(--P) y var(--Y) ea var(--EA) eb var(--EB) s var(--S) o var(--O) q var(--Q); }
+.row .cell { --in: var(--N); opacity: 1; }
+.row .w { display: grid; grid-template-columns: repeat(5, 20px); gap: 2px; }
+.row .lr::before { content: "p=" counter(p) "  carry=" counter(y); white-space: pre; }
+.row .a-e { opacity: calc(1 - var(--X)); }
+.row .a-e::before { content: counter(ea) " + " counter(eb) " + " counter(y) " = " counter(s) ": write " counter(o) ", carry " counter(q); }
+.row .a-d { opacity: var(--X); font-weight: 700; }
+.edgrp { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+.edgrp .ttl { font: 700 13px ui-monospace, Menlo, monospace; letter-spacing: 0.1em; margin: 0 0 6px; }
+.edgrp .col label { width: 34px; height: 22px; font-size: 14px; }
+.edgrp .ed { margin: 0; }
+@media (max-width: 640px) {
+  .tape, .marks { grid-template-columns: 30px repeat(5, 1fr); gap: 4px; }
+  .cell { height: 40px; font-size: 18px; }
+  .stat { grid-template-columns: repeat(2, 1fr); }
+  .stat div:nth-child(2) { border-right: 0; }
+  .stat div:nth-child(-n + 2) { border-bottom: 2px solid #000; }
+  .th, .row { grid-template-columns: 34px 1fr 124px; }
+  .th .hlr, .row .lr { display: none; }
+  .edgrp .col label { width: 28px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <input type="radio" name="a0" id="a0x" />
+    <input type="radio" name="a0" id="a00" />
+    <input type="radio" name="a0" id="a01" />
+    <input type="radio" name="a0" id="a02" checked />
+    <input type="radio" name="a0" id="a03" />
+    <input type="radio" name="a0" id="a04" />
+    <input type="radio" name="a0" id="a05" />
+    <input type="radio" name="a0" id="a06" />
+    <input type="radio" name="a0" id="a07" />
+    <input type="radio" name="a0" id="a08" />
+    <input type="radio" name="a0" id="a09" />
+    <input type="radio" name="a1" id="a1x" />
+    <input type="radio" name="a1" id="a10" />
+    <input type="radio" name="a1" id="a11" />
+    <input type="radio" name="a1" id="a12" />
+    <input type="radio" name="a1" id="a13" />
+    <input type="radio" name="a1" id="a14" checked />
+    <input type="radio" name="a1" id="a15" />
+    <input type="radio" name="a1" id="a16" />
+    <input type="radio" name="a1" id="a17" />
+    <input type="radio" name="a1" id="a18" />
+    <input type="radio" name="a1" id="a19" />
+    <input type="radio" name="a2" id="a2x" />
+    <input type="radio" name="a2" id="a20" />
+    <input type="radio" name="a2" id="a21" />
+    <input type="radio" name="a2" id="a22" />
+    <input type="radio" name="a2" id="a23" checked />
+    <input type="radio" name="a2" id="a24" />
+    <input type="radio" name="a2" id="a25" />
+    <input type="radio" name="a2" id="a26" />
+    <input type="radio" name="a2" id="a27" />
+    <input type="radio" name="a2" id="a28" />
+    <input type="radio" name="a2" id="a29" />
+    <input type="radio" name="a3" id="a3x" checked />
+    <input type="radio" name="a3" id="a30" />
+    <input type="radio" name="a3" id="a31" />
+    <input type="radio" name="a3" id="a32" />
+    <input type="radio" name="a3" id="a33" />
+    <input type="radio" name="a3" id="a34" />
+    <input type="radio" name="a3" id="a35" />
+    <input type="radio" name="a3" id="a36" />
+    <input type="radio" name="a3" id="a37" />
+    <input type="radio" name="a3" id="a38" />
+    <input type="radio" name="a3" id="a39" />
+    <input type="radio" name="b0" id="b0x" />
+    <input type="radio" name="b0" id="b00" />
+    <input type="radio" name="b0" id="b01" />
+    <input type="radio" name="b0" id="b02" />
+    <input type="radio" name="b0" id="b03" />
+    <input type="radio" name="b0" id="b04" />
+    <input type="radio" name="b0" id="b05" checked />
+    <input type="radio" name="b0" id="b06" />
+    <input type="radio" name="b0" id="b07" />
+    <input type="radio" name="b0" id="b08" />
+    <input type="radio" name="b0" id="b09" />
+    <input type="radio" name="b1" id="b1x" />
+    <input type="radio" name="b1" id="b10" />
+    <input type="radio" name="b1" id="b11" />
+    <input type="radio" name="b1" id="b12" />
+    <input type="radio" name="b1" id="b13" />
+    <input type="radio" name="b1" id="b14" />
+    <input type="radio" name="b1" id="b15" />
+    <input type="radio" name="b1" id="b16" checked />
+    <input type="radio" name="b1" id="b17" />
+    <input type="radio" name="b1" id="b18" />
+    <input type="radio" name="b1" id="b19" />
+    <input type="radio" name="b2" id="b2x" />
+    <input type="radio" name="b2" id="b20" />
+    <input type="radio" name="b2" id="b21" />
+    <input type="radio" name="b2" id="b22" />
+    <input type="radio" name="b2" id="b23" />
+    <input type="radio" name="b2" id="b24" checked />
+    <input type="radio" name="b2" id="b25" />
+    <input type="radio" name="b2" id="b26" />
+    <input type="radio" name="b2" id="b27" />
+    <input type="radio" name="b2" id="b28" />
+    <input type="radio" name="b2" id="b29" />
+    <input type="radio" name="b3" id="b3x" checked />
+    <input type="radio" name="b3" id="b30" />
+    <input type="radio" name="b3" id="b31" />
+    <input type="radio" name="b3" id="b32" />
+    <input type="radio" name="b3" id="b33" />
+    <input type="radio" name="b3" id="b34" />
+    <input type="radio" name="b3" id="b35" />
+    <input type="radio" name="b3" id="b36" />
+    <input type="radio" name="b3" id="b37" />
+    <input type="radio" name="b3" id="b38" />
+    <input type="radio" name="b3" id="b39" />
+    <input type="checkbox" id="run" /><input type="checkbox" id="pause" />
+    <input type="radio" name="tab" id="tab1" checked /><input type="radio" name="tab" id="tab2" />
+    <main class="m">
+      <nav class="nav">
+        <div class="in">
+          <div class="brand"><i>LC 2</i><span>Carry Chain Machine</span></div>
+          <div class="tabs"><label for="tab1">Solution</label><label for="tab2">Code</label></div>
+        </div>
+      </nav>
+      <div class="page p1 wrap">
+        <div class="kicker">LeetCode 2 · Linked List · Math · 0 lines of JavaScript</div>
+        <h1>Add Two Numbers</h1>
+        <p class="lede">
+          Solved by a stylesheet. HTML holds the memory, CSS does the computing,
+          and a CSS animation is the clock.
+        </p>
+
+        <section>
+          <h2><span>01</span>The question</h2>
+          <p>
+            You are given two linked lists that each represent a non-negative
+            integer. The digits are stored in <b>reverse order</b>, one digit per
+            node. Add the two numbers and return the sum as a linked list in the
+            same format.
+          </p>
+          <div class="ex"><b>l1 = [2,4,3], l2 = [5,6,4]</b>: <b>[7,0,8]</b>, because 342 + 465 = 807.</div>
+          <div class="ex"><b>l1 = [0], l2 = [0]</b>: <b>[0]</b>.</div>
+          <div class="ex"><b>l1 = [9,9,9,9], l2 = [1]</b>: <b>[0,0,0,0,1]</b>, because 9999 + 1 = 10000. The carry ripples all the way through.</div>
+          <p>
+            Reverse order helps: the first node is the ones place, the next
+            is the tens place, and so on, exactly the order you add in on paper.
+            On LeetCode each list has up to 100 nodes. In this machine each list
+            has up to 4 nodes, each a digit from <code class="nw">0</code> to
+            <code class="nw">9</code>, and <code class="nw">∅</code> means "the
+            list ends here". LeetCode promises both lists are non-empty. Here you
+            can empty a list too, and the machine returns what the algorithm
+            would.
+          </p>
+        </section>
+
+        <section>
+          <h2><span>02</span>The algorithm</h2>
+          <p>
+            Converting both lists to integers, adding, and converting back
+            overflows for long lists. Instead, add the way you learned in school:
+            one column at a time, with a carry.
+          </p>
+          <p>
+            Keep one pointer in each list and a <code class="nw">carry</code>
+            that starts at 0. For each column:
+          </p>
+          <dl>
+            <dt>A node or a carry is left: add a column.</dt>
+            <dd>
+              Take <code class="nw">a + b + carry</code>, where a list that has
+              ended counts as 0. Write the last digit of the sum as a new node,
+              carry the rest (0 or 1), and move both pointers on.
+            </dd>
+            <dt>Both lists ended and the carry is 0: stop.</dt>
+            <dd>The output list is complete.</dd>
+          </dl>
+          <p style="margin-top: 14px">
+            The carry can never exceed 1, since the biggest column is
+            9 + 9 + 1 = 19. That's why the loop condition needs the
+            <code class="nw">or carry</code> part: 5 + 5 has no nodes left, but
+            still has a carry to write.
+          </p>
+          <pre><code>def addTwoNumbers(l1, l2):
+    dummy = tail = ListNode()
+    carry = 0
+    while l1 or l2 or carry:
+        s = (l1.val if l1 else 0) + (l2.val if l2 else 0) + carry
+        tail.next = ListNode(s % 10)     # write the digit
+        tail = tail.next
+        carry = s // 10                  # carry the rest
+        l1 = l1.next if l1 else None
+        l2 = l2.next if l2 else None
+    return dummy.next</code></pre>
+        </section>
+
+        <section>
+          <h2><span>03</span>The logic: how CSS runs it</h2>
+          <table>
+            <tr><th>Algorithm needs</th><th>CSS / HTML provides</th></tr>
+            <tr>
+              <td>The two lists</td>
+              <td>
+                8 groups of 11 radio buttons: one group per node, with the choices
+                ∅, 0, 1, … 9. A rule like
+                <code>#a14:checked ~ .m { --ca1: 5 }</code> turns the tick into a
+                number. A digit is stored as digit + 1, so 0 can mean "no node".
+              </td>
+            </tr>
+            <tr>
+              <td>Integer variables</td>
+              <td><code>@property --y { syntax: '&lt;integer&gt;' }</code> makes a custom property a real typed integer.</td>
+            </tr>
+            <tr>
+              <td>A list is a chain</td>
+              <td>
+                A node exists only if it <i>and every node before it</i> exists:
+                <code>valid[k] = valid[k-1] · (c[k] &gt; 0)</code>. Everything after
+                the first ∅ is ignored, like a <code>None</code> next pointer.
+              </td>
+            </tr>
+            <tr>
+              <td>Read <code class="nw">l1.val</code></td>
+              <td>
+                A multiplexer: <code class="nw">Σ eq(p, k) · digit[k]</code>.
+                Every node is multiplied by "is this where the pointer is?", so
+                only one term survives. Past the end it gives 0, which is the
+                "list ended counts as 0" rule.
+              </td>
+            </tr>
+            <tr>
+              <td><code class="nw">s % 10</code> and <code class="nw">s // 10</code></td>
+              <td>
+                The carry is <code>clamp(0, s - 9, 1)</code>, which is 1 when
+                s ≥ 10. The digit is <code>s - 10 · carry</code>. That's exact
+                because s is at most 19.
+              </td>
+            </tr>
+            <tr>
+              <td><code class="nw">while l1 or l2 or carry</code></td>
+              <td>
+                <code>1 - min(1, nodeA + nodeB + carry)</code> is the "done"
+                flag. It's 0 while anything is left and 1 when everything is
+                empty.
+              </td>
+            </tr>
+            <tr>
+              <td>Move the pointers</td>
+              <td><code class="nw">p' = p + (1 − done)</code>. Both lists step together, so one pointer serves both.</td>
+            </tr>
+            <tr>
+              <td>The <code class="nw">while</code> loop</td>
+              <td>Explained below.</td>
+            </tr>
+          </table>
+          <p>
+            <b>Why the loop has to be unrolled.</b> A loop feeds each output
+            back in as the next input: <code class="nw">carry = f(carry)</code>.
+            CSS forbids that. A custom property that depends on itself is a
+            cycle, and the browser treats it as invalid. So instead of one copy
+            of the loop body used several times, the stylesheet has
+            <b>6 copies wired in a chain</b>. Stage
+            <code class="nw">t+1</code> reads stage <code class="nw">t</code>,
+            like a hardware pipeline.
+          </p>
+          <p>
+            <b>Why 6 copies are enough.</b> Every iteration moves the pointer one
+            node right, and the lists have at most 4 nodes. So there are at most 4
+            columns of digits, plus one more to write a final carry, plus the
+            starting state, plus one snapshot that sees everything empty and
+            stops. Once <code class="nw">done = 1</code>, the pointer and carry
+            freeze, so every later stage stays put.
+          </p>
+          <p>
+            <b>The clock.</b>
+            <code>@keyframes clock { to { --T: 5; } }</code> with
+            <code class="nw">steps(6, jump-none)</code> counts
+            <code class="nw">--T</code> from 0 to 5, one per second. A second
+            multiplexer shows stage <code class="nw">T</code>:
+            <code>P = Σ eq(T, t) · p<sub>t</sub></code>. The trace rows below
+            unfold as <code class="nw">T</code> passes them.
+          </p>
+          <p>
+            <b>Timing.</b> The browser works out all 6 stages the instant you
+            change a digit. The clock only reveals them one at a time. That's the
+            trade hardware makes too: it spends circuit space to save time, and
+            the answer is effectively ready the moment the input changes.
+          </p>
+        </section>
+
+        <section>
+          <h2><span>04</span>The solution: live</h2>
+          <div class="edgrp"><div><div class="ttl">l1</div><div class="ed"><div class="col"><span class="idx">0</span><label for="a0x">∅</label><label for="a00">0</label><label for="a01">1</label><label for="a02">2</label><label for="a03">3</label><label for="a04">4</label><label for="a05">5</label><label for="a06">6</label><label for="a07">7</label><label for="a08">8</label><label for="a09">9</label></div><div class="col"><span class="idx">1</span><label for="a1x">∅</label><label for="a10">0</label><label for="a11">1</label><label for="a12">2</label><label for="a13">3</label><label for="a14">4</label><label for="a15">5</label><label for="a16">6</label><label for="a17">7</label><label for="a18">8</label><label for="a19">9</label></div><div class="col"><span class="idx">2</span><label for="a2x">∅</label><label for="a20">0</label><label for="a21">1</label><label for="a22">2</label><label for="a23">3</label><label for="a24">4</label><label for="a25">5</label><label for="a26">6</label><label for="a27">7</label><label for="a28">8</label><label for="a29">9</label></div><div class="col"><span class="idx">3</span><label for="a3x">∅</label><label for="a30">0</label><label for="a31">1</label><label for="a32">2</label><label for="a33">3</label><label for="a34">4</label><label for="a35">5</label><label for="a36">6</label><label for="a37">7</label><label for="a38">8</label><label for="a39">9</label></div></div></div><div><div class="ttl">l2</div><div class="ed"><div class="col"><span class="idx">0</span><label for="b0x">∅</label><label for="b00">0</label><label for="b01">1</label><label for="b02">2</label><label for="b03">3</label><label for="b04">4</label><label for="b05">5</label><label for="b06">6</label><label for="b07">7</label><label for="b08">8</label><label for="b09">9</label></div><div class="col"><span class="idx">1</span><label for="b1x">∅</label><label for="b10">0</label><label for="b11">1</label><label for="b12">2</label><label for="b13">3</label><label for="b14">4</label><label for="b15">5</label><label for="b16">6</label><label for="b17">7</label><label for="b18">8</label><label for="b19">9</label></div><div class="col"><span class="idx">2</span><label for="b2x">∅</label><label for="b20">0</label><label for="b21">1</label><label for="b22">2</label><label for="b23">3</label><label for="b24">4</label><label for="b25">5</label><label for="b26">6</label><label for="b27">7</label><label for="b28">8</label><label for="b29">9</label></div><div class="col"><span class="idx">3</span><label for="b3x">∅</label><label for="b30">0</label><label for="b31">1</label><label for="b32">2</label><label for="b33">3</label><label for="b34">4</label><label for="b35">5</label><label for="b36">6</label><label for="b37">7</label><label for="b38">8</label><label for="b39">9</label></div></div></div></div>
+          <p class="hint">
+            Click digits to change each list. ∅ ends a list, so everything after
+            it is ignored. Press Run to start it, or Reset, then Run, to replay from step 0.
+          </p>
+          <div class="ctl">
+            <label class="btn" for="run"><span class="run-off">▶ RUN</span><span class="run-on">■ RESET</span></label>
+            <label class="btn pbtn" for="pause"><span class="p-off">❚❚ PAUSE</span><span class="p-on">▶ RESUME</span></label>
+          </div>
+
+          <div class="live">
+            <div class="marks"><b></b><span style="--j: 0">p</span><span style="--j: 1">p</span><span style="--j: 2">p</span><span style="--j: 3">p</span><span style="--j: 4">p</span></div>
+            <div class="tape"><span class="ln">l1</span><span class="cell" style="--j: 0; --C: var(--da0); --N: var(--va0)"></span><span class="cell" style="--j: 1; --C: var(--da1); --N: var(--va1)"></span><span class="cell" style="--j: 2; --C: var(--da2); --N: var(--va2)"></span><span class="cell" style="--j: 3; --C: var(--da3); --N: var(--va3)"></span><span class="cell end" style="--j: 4; --C: 0; --N: 1"></span><span class="ln">l2</span><span class="cell" style="--j: 0; --C: var(--db0); --N: var(--vb0)"></span><span class="cell" style="--j: 1; --C: var(--db1); --N: var(--vb1)"></span><span class="cell" style="--j: 2; --C: var(--db2); --N: var(--vb2)"></span><span class="cell" style="--j: 3; --C: var(--db3); --N: var(--vb3)"></span><span class="cell end" style="--j: 4; --C: 0; --N: 1"></span><span class="sep"></span><span class="ln">sum</span><span class="cell oc" style="--j: 0; --C: var(--o0); --N: calc(clamp(0, var(--T) - 0, 1) * (1 - var(--x0)))"></span><span class="cell oc" style="--j: 1; --C: var(--o1); --N: calc(clamp(0, var(--T) - 1, 1) * (1 - var(--x1)))"></span><span class="cell oc" style="--j: 2; --C: var(--o2); --N: calc(clamp(0, var(--T) - 2, 1) * (1 - var(--x2)))"></span><span class="cell oc" style="--j: 3; --C: var(--o3); --N: calc(clamp(0, var(--T) - 3, 1) * (1 - var(--x3)))"></span><span class="cell oc" style="--j: 4; --C: var(--o4); --N: calc(clamp(0, var(--T) - 4, 1) * (1 - var(--x4)))"></span></div>
+            <div class="stat">
+              <div class="s-t">clock T<b></b></div>
+              <div class="s-p">p (node)<b></b></div>
+              <div class="s-y">carry in<b></b></div>
+              <div class="s-s">a + b + carry<b></b></div>
+            </div>
+            <div class="say">
+              <div class="e"><span class="c ea"></span> + <span class="c eb"></span> + carry <span class="c y"></span> = <span class="c s"></span>: <b>write</b> <span class="c o"></span>, carry <span class="c q"></span></div>
+              <div class="d">Both lists ended and the carry is 0, so the loop halts.</div>
+            </div>
+            <div class="answer">
+              <span class="k">Answer</span>
+              <span class="vv"><span class="wait"><span class="run-off">press RUN</span><span class="run-on">running…</span></span><span class="v">[<span class="od" style="--vis: calc(1 - var(--x0)); counter-reset: d var(--o0)"></span><span class="od c" style="--vis: calc(1 - var(--x1)); counter-reset: d var(--o1)"></span><span class="od c" style="--vis: calc(1 - var(--x2)); counter-reset: d var(--o2)"></span><span class="od c" style="--vis: calc(1 - var(--x3)); counter-reset: d var(--o3)"></span><span class="od c" style="--vis: calc(1 - var(--x4)); counter-reset: d var(--o4)"></span>]</span><span class="f"></span></span>
+            </div>
+          </div>
+
+          <div class="trace">
+            <div class="th"><span>step</span><span class="hlr">pointers</span><span>action</span><span>sum so far</span></div>
+<div class="row" style="--t: 0; --P: var(--p0); --Y: var(--y0); --EA: var(--ea0); --EB: var(--eb0); --S: var(--s0); --O: var(--o0); --Q: var(--q0); --X: var(--x0); --show: calc(clamp(0, var(--T) - 0 + 1, 1) * 1);"><span class="n">0</span><span class="lr"></span><span class="act"><i class="a-e"></i><i class="a-d">done</i></span><span class="w"><span class="cell" style="--j: 0; --C: var(--o0); --N: 0"></span><span class="cell" style="--j: 1; --C: var(--o1); --N: 0"></span><span class="cell" style="--j: 2; --C: var(--o2); --N: 0"></span><span class="cell" style="--j: 3; --C: var(--o3); --N: 0"></span><span class="cell" style="--j: 4; --C: var(--o4); --N: 0"></span></span></div>
+<div class="row" style="--t: 1; --P: var(--p1); --Y: var(--y1); --EA: var(--ea1); --EB: var(--eb1); --S: var(--s1); --O: var(--o1); --Q: var(--q1); --X: var(--x1); --show: calc(clamp(0, var(--T) - 1 + 1, 1) * (1 - var(--x0)));"><span class="n">1</span><span class="lr"></span><span class="act"><i class="a-e"></i><i class="a-d">done</i></span><span class="w"><span class="cell" style="--j: 0; --C: var(--o0); --N: calc(1 - var(--x0))"></span><span class="cell" style="--j: 1; --C: var(--o1); --N: 0"></span><span class="cell" style="--j: 2; --C: var(--o2); --N: 0"></span><span class="cell" style="--j: 3; --C: var(--o3); --N: 0"></span><span class="cell" style="--j: 4; --C: var(--o4); --N: 0"></span></span></div>
+<div class="row" style="--t: 2; --P: var(--p2); --Y: var(--y2); --EA: var(--ea2); --EB: var(--eb2); --S: var(--s2); --O: var(--o2); --Q: var(--q2); --X: var(--x2); --show: calc(clamp(0, var(--T) - 2 + 1, 1) * (1 - var(--x1)));"><span class="n">2</span><span class="lr"></span><span class="act"><i class="a-e"></i><i class="a-d">done</i></span><span class="w"><span class="cell" style="--j: 0; --C: var(--o0); --N: calc(1 - var(--x0))"></span><span class="cell" style="--j: 1; --C: var(--o1); --N: calc(1 - var(--x1))"></span><span class="cell" style="--j: 2; --C: var(--o2); --N: 0"></span><span class="cell" style="--j: 3; --C: var(--o3); --N: 0"></span><span class="cell" style="--j: 4; --C: var(--o4); --N: 0"></span></span></div>
+<div class="row" style="--t: 3; --P: var(--p3); --Y: var(--y3); --EA: var(--ea3); --EB: var(--eb3); --S: var(--s3); --O: var(--o3); --Q: var(--q3); --X: var(--x3); --show: calc(clamp(0, var(--T) - 3 + 1, 1) * (1 - var(--x2)));"><span class="n">3</span><span class="lr"></span><span class="act"><i class="a-e"></i><i class="a-d">done</i></span><span class="w"><span class="cell" style="--j: 0; --C: var(--o0); --N: calc(1 - var(--x0))"></span><span class="cell" style="--j: 1; --C: var(--o1); --N: calc(1 - var(--x1))"></span><span class="cell" style="--j: 2; --C: var(--o2); --N: calc(1 - var(--x2))"></span><span class="cell" style="--j: 3; --C: var(--o3); --N: 0"></span><span class="cell" style="--j: 4; --C: var(--o4); --N: 0"></span></span></div>
+<div class="row" style="--t: 4; --P: var(--p4); --Y: var(--y4); --EA: var(--ea4); --EB: var(--eb4); --S: var(--s4); --O: var(--o4); --Q: var(--q4); --X: var(--x4); --show: calc(clamp(0, var(--T) - 4 + 1, 1) * (1 - var(--x3)));"><span class="n">4</span><span class="lr"></span><span class="act"><i class="a-e"></i><i class="a-d">done</i></span><span class="w"><span class="cell" style="--j: 0; --C: var(--o0); --N: calc(1 - var(--x0))"></span><span class="cell" style="--j: 1; --C: var(--o1); --N: calc(1 - var(--x1))"></span><span class="cell" style="--j: 2; --C: var(--o2); --N: calc(1 - var(--x2))"></span><span class="cell" style="--j: 3; --C: var(--o3); --N: calc(1 - var(--x3))"></span><span class="cell" style="--j: 4; --C: var(--o4); --N: 0"></span></span></div>
+<div class="row" style="--t: 5; --P: var(--p5); --Y: var(--y5); --EA: var(--ea5); --EB: var(--eb5); --S: var(--s5); --O: var(--o5); --Q: var(--q5); --X: var(--x5); --show: calc(clamp(0, var(--T) - 5 + 1, 1) * (1 - var(--x4)));"><span class="n">5</span><span class="lr"></span><span class="act"><i class="a-e"></i><i class="a-d">done</i></span><span class="w"><span class="cell" style="--j: 0; --C: var(--o0); --N: calc(1 - var(--x0))"></span><span class="cell" style="--j: 1; --C: var(--o1); --N: calc(1 - var(--x1))"></span><span class="cell" style="--j: 2; --C: var(--o2); --N: calc(1 - var(--x2))"></span><span class="cell" style="--j: 3; --C: var(--o3); --N: calc(1 - var(--x3))"></span><span class="cell" style="--j: 4; --C: var(--o4); --N: calc(1 - var(--x4))"></span></span></div>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>05</span>Time &amp; space complexity</h2>
+          <table>
+            <tr><th></th><th>Time</th><th>Space</th></tr>
+            <tr>
+              <td><b>Column by column</b> (section 02)</td>
+              <td><b>O(max(m, n))</b>. One column per node of the longer list, plus at most one for the final carry.</td>
+              <td><b>O(max(m, n))</b> for the output list. Beyond that, only a carry and two pointers.</td>
+            </tr>
+            <tr>
+              <td>Turn lists into integers</td>
+              <td>O(m + n) to convert, but it only works while the numbers fit in a machine integer.</td>
+              <td>O(1) extra, until it overflows.</td>
+            </tr>
+            <tr>
+              <td><b>This CSS machine</b></td>
+              <td>
+                <b>O(n) clock ticks</b> (at most n + 2 = 6). Each stage adds a
+                whole column in one tick.
+              </td>
+              <td>
+                <b>O(n²) circuit</b>: 6 stages × 4 nodes × 4 multiplexers, plus 8
+                · 11 = 88 radios as memory.
+              </td>
+            </tr>
+          </table>
+          <p>
+            Software walks a pointer down each list. The stylesheet can't follow
+            pointers, so at every stage it looks at every node at once and keeps
+            the one the pointer is on. That's the time-for-area trade a chip
+            designer makes. It's also why this can't reach LeetCode's 100-node
+            lists: that would need about 102 stages, each multiplexing over 100
+            nodes, and 2,200 radios.
+          </p>
+        </section>
+      </div>
+      <div class="page p2 wrap">
+        <div class="kicker">A beginner's guide to this page</div>
+        <h1>The Code</h1>
+        <p class="lede">
+          How a web page solves a coding interview problem with no programming
+          language. No experience needed: every term is explained the first time
+          it shows up.
+        </p>
+        <nav class="toc"><a href="#c01">01 What is used</a><a href="#c02">02 The big picture</a><a href="#c03">03 Remembering</a><a href="#c04">04 Variables</a><a href="#c05">05 Decisions</a><a href="#c06">06 One step</a><a href="#c07">07 Repeating</a><a href="#c08">08 The clock</a><a href="#c09">09 Showing it</a><a href="#c10">10 Buttons</a><a href="#c11">11 Watch out</a></nav>
+
+        <section id="c01">
+          <h2><span>01</span>What is used</h2>
+
+          <p>
+            Every web page is made of two main ingredients. This page uses only
+            these two.
+          </p>
+          <h3>HTML: the "things" on the page</h3>
+          <p>
+            HTML describes what is on a page: text, boxes, buttons. It's written
+            as <b>tags</b> in angle brackets, like
+            <code class="nw">&lt;label&gt;</code>. The HTML pieces used here:
+          </p>
+          <table>
+            <tr><th>HTML piece</th><th>What it normally is</th><th>What it does here</th></tr>
+            <tr>
+              <td><code>&lt;input type="radio"&gt;</code></td>
+              <td>A round "pick one" button, like on a survey form</td>
+              <td>Remembers each digit of both lists, or that a list has ended there</td>
+            </tr>
+            <tr>
+              <td><code>&lt;input type="checkbox"&gt;</code></td>
+              <td>A tick box</td>
+              <td>Remembers whether the machine is running or paused</td>
+            </tr>
+            <tr>
+              <td><code class="nw">&lt;label&gt;</code></td>
+              <td>Clickable text attached to an input</td>
+              <td>Every button you click: the digits, Run, Pause, the tabs</td>
+            </tr>
+            <tr>
+              <td><code class="nw">&lt;div&gt;</code>, <code class="nw">&lt;span&gt;</code></td>
+              <td>Plain empty boxes</td>
+              <td>The tape cells, the trace rows, the number displays</td>
+            </tr>
+          </table>
+
+          <h3>CSS: the "rules" for how things look</h3>
+          <p>
+            CSS is the styling language of the web. Normally it sets colours,
+            sizes and layout. But modern CSS can also hold values, do maths, and
+            change over time. Those are the features this page leans on:
+          </p>
+          <table>
+            <tr><th>CSS feature</th><th>In plain words</th><th>Job here</th></tr>
+            <tr>
+              <td><code class="nw">:checked</code> and <code class="nw">~</code></td>
+              <td>"If this input is ticked, style the things after it"</td>
+              <td>Reads the memory</td>
+            </tr>
+            <tr>
+              <td>Custom properties, <code class="nw">--name</code></td>
+              <td>Named values you invent, like variables</td>
+              <td>Hold numbers like <code class="nw">p</code>, <code class="nw">carry</code>, <code class="nw">sum</code></td>
+            </tr>
+            <tr>
+              <td><code class="nw">@property</code></td>
+              <td>Tells the browser a variable is a whole number</td>
+              <td>Makes the maths and the animation work</td>
+            </tr>
+            <tr>
+              <td>
+                <code class="nw">calc()</code>, <code class="nw">min()</code>,
+                <code class="nw">max()</code>, <code class="nw">clamp()</code>
+              </td>
+              <td>Maths functions</td>
+              <td>All the computing</td>
+            </tr>
+            <tr>
+              <td><code class="nw">@keyframes</code> animation</td>
+              <td>Makes a value change over time</td>
+              <td>The clock that ticks once a second</td>
+            </tr>
+            <tr>
+              <td>Counters</td>
+              <td>Normally used for numbered lists</td>
+              <td>Print numbers on screen</td>
+            </tr>
+            <tr>
+              <td><code class="nw">color-mix()</code>, <code class="nw">opacity</code></td>
+              <td>Blend colours, fade things in and out</td>
+              <td>Shade the cells, show and hide messages</td>
+            </tr>
+          </table>
+
+          <h3>How can you solve DSA without a programming language?</h3>
+          <p>Strip any algorithm down and it only ever does four things:</p>
+          <table>
+            <tr><th>An algorithm needs to</th><th>Normally done with</th><th>On this page</th></tr>
+            <tr><td><b>Remember</b> things</td><td>Variables</td><td>Radio buttons, which the browser keeps track of</td></tr>
+            <tr><td><b>Calculate</b></td><td><code class="nw">+ - * /</code></td><td>CSS maths functions</td></tr>
+            <tr>
+              <td><b>Decide</b></td><td><code class="nw">if / else</code></td>
+              <td>A maths trick that turns comparisons into 0 or 1 (section 05)</td>
+            </tr>
+            <tr>
+              <td><b>Repeat</b></td><td>Loops</td>
+              <td>The step written out 6 times, plus an animation as a clock (sections 07 and 08)</td>
+            </tr>
+          </table>
+          <p>
+            If you can do those four, you can run any algorithm. The browser
+            already does maths whenever it works out how a page should look.
+            This page asks it to do <i>our</i> maths. No JavaScript,
+            Python or any other programming language runs on this page.
+          </p>
+          <p>
+            The step is repeated 6 times, so the CSS is long
+            and repetitive. Instead of typing it all by hand, I used a short
+            Python script once to <i>write</i> the CSS file, the same way you
+            might use copy-paste. That script isn't part of the page and never
+            runs in your browser.
+          </p>
+        </section>
+
+        <section id="c02">
+          <h2><span>02</span>The big picture</h2>
+
+          <p>
+            Here is everything that happens, in order, from the moment you click
+            a digit:
+          </p>
+          <ol class="flow">
+            <li><b>You click a digit.</b> One of 88 hidden radio buttons gets ticked. Together they remember both lists.</li>
+            <li>
+              <b>Ticks become numbers.</b> CSS checks which radios are ticked and
+              stores each choice in a variable, like
+              <code class="nw">--ca0</code> for the first node of l1. Then it
+              works out which nodes exist and what digit each holds.
+            </li>
+            <li>
+              <b>CSS works out every column.</b> It calculates 6 snapshots of the
+              algorithm: snapshot 0 is the start, snapshot 1 comes after one
+              column, and so on up to snapshot 5. Each snapshot holds the pointer
+              <code class="nw">p</code> and the <code class="nw">carry</code>, and
+              the column's sum and digit.
+            </li>
+            <li><b>A clock ticks.</b> An animation counts 0, 1, 2, 3 and so on, once a second.</li>
+            <li><b>CSS picks one snapshot.</b> Whatever number the clock shows, CSS displays that snapshot.</li>
+            <li>
+              <b>CSS draws it.</b> It shades the nodes already added, moves the
+              <code class="nw">p</code> marker, writes each new digit into the
+              sum row, prints the numbers, and adds a row to the trace table.
+            </li>
+          </ol>
+          <p>The rest of this page walks through each of these, one at a time.</p>
+        </section>
+
+        <section id="c03">
+          <h2><span>03</span>Remembering the lists: radio buttons</h2>
+
+          <p>
+            <b>The idea.</b> Radio buttons that share the same
+            <code class="nw">name</code> form a group, and only one in a group
+            can be ticked at a time. So a group of 11 radios is like a box that
+            holds exactly one of 11 choices: no node (∅), or a digit 0 to 9. A
+            node needs one box. We have 4 nodes in each of 2 lists, so 8 groups
+            of 11 radios, 88 in total. They're invisible. You only see the
+            labels.
+          </p>
+          <pre><code>&lt;!-- node 1 of l1: one group, eleven possible choices --&gt;
+&lt;input type=&quot;radio&quot; name=&quot;a1&quot; id=&quot;a1x&quot;&gt;      &lt;!-- no node --&gt;
+&lt;input type=&quot;radio&quot; name=&quot;a1&quot; id=&quot;a10&quot;&gt;
+&lt;input type=&quot;radio&quot; name=&quot;a1&quot; id=&quot;a11&quot;&gt;
+  ...
+&lt;input type=&quot;radio&quot; name=&quot;a1&quot; id=&quot;a19&quot;&gt;
+
+&lt;!-- the digit you see and click; it ticks the radio called a14 --&gt;
+&lt;label for=&quot;a14&quot;&gt;4&lt;/label&gt;</code></pre>
+          <p>
+            <b>Line by line.</b> Each <code class="nw">&lt;input&gt;</code> is
+            one possible choice for node 1 of l1.
+            <code class="nw">name="a1"</code> puts them in the same group.
+            <code class="nw">id="a14"</code> gives each one a unique name
+            ("list a, node 1, digit 4"). The
+            <code>&lt;label for="a14"&gt;</code> is the digit you see,
+            and clicking it ticks the radio whose id is
+            <code class="nw">a14</code>.
+          </p>
+          <p>
+            <b>Reading the memory.</b> CSS can ask "is this radio ticked?" with
+            <code class="nw">:checked</code>. The
+            <code class="nw">~</code> symbol means "and then style anything that
+            comes after it on the page". So this rule says:
+            <i>if node 1 of l1 is set to 4, store the number 5 in a variable
+            called <code class="nw">--ca1</code></i>. The stored number is the
+            digit plus 1, so that 0 is free to mean "no node".
+          </p>
+          <pre><code>/* if node 1 of l1 is the digit 4, remember 5 (digit + 1) */
+#a14:checked ~ .m { --ca1: 5 }
+
+/* if there is no node there, remember 0 */
+#a1x:checked ~ .m { --ca1: 0 }
+
+/* and paint that choice black in the editor */
+#a14:checked ~ .m label[for=a14] { background: #000; color: #fff }</code></pre>
+          <p>
+            There are 88 rules like this, one for every radio. The last rule
+            turns the chosen digit black in the editor, which is why the selected
+            digit looks highlighted.
+          </p>
+        </section>
+
+        <section id="c04">
+          <h2><span>04</span>Variables: custom properties</h2>
+
+          <p>
+            <b>The idea.</b> In CSS you can invent your own named values by
+            starting the name with two dashes, like
+            <code class="nw">--p</code> or <code class="nw">--carry</code>. These
+            are called <b>custom properties</b>. You read one back with
+            <code class="nw">var(--p)</code>.
+          </p>
+          <p>
+            There's a catch: by default the browser treats them as plain text,
+            not numbers. <code class="nw">@property</code> fixes that by
+            declaring the variable to be a whole number (an "integer"):
+          </p>
+          <pre><code>/* &quot;--p0 is a whole number that starts at 0&quot; */
+@property --p0 { syntax: &#x27;&lt;integer&gt;&#x27;; inherits: true; initial-value: 0 }
+@property --y0 { syntax: &#x27;&lt;integer&gt;&#x27;; inherits: true; initial-value: 0 }
+@property --s0 { syntax: &#x27;&lt;integer&gt;&#x27;; inherits: true; initial-value: 0 }
+/* ...the same for every snapshot, 1 to 5... */
+@property --T  { syntax: &#x27;&lt;integer&gt;&#x27;; inherits: true; initial-value: 0 }  /* the clock */</code></pre>
+          <p><b>Why it matters:</b></p>
+          <ul>
+            <li>
+              <b>Maths stays small.</b> Without it, each step would copy the
+              entire formula of the step before, and the formulas would grow out
+              of control. With it, the browser works out a plain number at every
+              step.
+            </li>
+            <li>
+              <b>The clock can tick.</b> The browser can only count a value up
+              smoothly if it knows the value is a number.
+            </li>
+            <li>
+              <b>Numbers can be printed.</b> The trick that writes numbers on
+              screen (section 09) needs whole numbers.
+            </li>
+          </ul>
+          <p>
+            The names follow a pattern: <code class="nw">--p0</code> means
+            "<code class="nw">p</code> in snapshot 0", <code class="nw">--y3</code>
+            means "<code class="nw">carry</code> in snapshot 3", and so on.
+          </p>
+        </section>
+
+        <section id="c05">
+          <h2><span>05</span>Making decisions with maths</h2>
+
+          <p>
+            <b>The problem.</b> CSS has no <code class="nw">if</code>, no
+            <code class="nw">==</code>, no <code class="nw">&lt;</code>. It can
+            only do maths.
+          </p>
+          <p>
+            <b>The trick.</b> Use 1 to mean "yes" and 0 to mean "no", then build
+            every question out of maths that always answers 0 or 1:
+          </p>
+          <pre><code>/* are a and b equal?   1 = yes, 0 = no */
+1 - min(1, max(a - b, b - a))
+
+/* is j less than r?    1 = yes, 0 = no */
+clamp(0, r - j, 1)
+
+/* is s at least 10?    1 = yes, 0 = no */
+clamp(0, s - 9, 1)
+
+/* both must be yes, so multiply */
+clamp(0, r - j, 1) * (1 - min(1, max(a - b, b - a)))</code></pre>
+          <p>
+            <b>Why "are a and b equal?" works.</b>
+            <code class="nw">max(a - b, b - a)</code> is the distance between a
+            and b. If they're equal the distance is 0. If not, it's at least 1,
+            since we only use whole numbers.
+            <code class="nw">min(1, distance)</code> squashes that down to 0 or
+            1, and <code class="nw">1 - …</code> flips it, so equal gives 1 and
+            different gives 0.
+          </p>
+          <p>
+            <b>Why "is j less than r?" works.</b> <code class="nw">r - j</code>
+            is positive only when j is smaller. <code class="nw">clamp(0, …, 1)</code>
+            forces anything at or below 0 to 0 and anything at or above 1 to 1,
+            so whole numbers come out as a yes or no.
+          </p>
+          <p><b>Combining answers.</b> Once every answer is a 0 or 1:</p>
+          <ul>
+            <li><b>"A and B"</b> is <code class="nw">A * B</code>. It's only 1 when both are 1.</li>
+            <li><b>"not A"</b> is <code class="nw">1 - A</code>.</li>
+            <li>
+              <b>"if A then X, else Y"</b> is
+              <code class="nw">A * X + (1 - A) * Y</code>. One half becomes 0
+              and disappears.
+            </li>
+          </ul>
+          <p>
+            <b>Two extra patterns for this page.</b> A list is a chain, so node 2
+            only exists if nodes 0 and 1 do too. That's an "and" of several
+            answers, which is a product:
+          </p>
+          <pre><code>/* does node 2 exist?  c &gt; 0 means &quot;has a node&quot;; multiply down the chain */
+clamp(0, c0, 1) * clamp(0, c1, 1) * clamp(0, c2, 1)</code></pre>
+          <p>
+            And "or" is <code class="nw">min(1, A + B + C)</code>: add the
+            answers and squash anything above 0 down to 1. That is how
+            <code class="nw">while l1 or l2 or carry</code> becomes maths.</p>
+          <p>Every decision on this page is one of these.</p>
+        </section>
+
+        <section id="c06">
+          <h2><span>06</span>One step of the algorithm</h2>
+
+          <p>
+            A single step of the algorithm adds one column: the digit of l1, the
+            digit of l2 and the carry. If neither list has a node there and the
+            carry is 0, the work is over. Here's how CSS does that in four parts.
+          </p>
+
+          <h3>Part 0: which nodes exist? (computed once)</h3>
+          <p>
+            Before any step runs, CSS turns the raw radio choices into two things
+            per node: does it exist, and what digit does it hold? A node that
+            doesn't exist counts as digit 0.
+          </p>
+          <pre><code>/* node 2 of l1 exists only if nodes 0, 1 and 2 all exist */
+--va0: calc(1 * clamp(0, var(--ca0), 1));
+--va1: calc(var(--va0) * clamp(0, var(--ca1), 1));
+--va2: calc(var(--va1) * clamp(0, var(--ca2), 1));
+
+/* its digit (stored as digit + 1, so subtract 1); 0 if the node doesn&#x27;t exist */
+--da2: calc(var(--va2) * (var(--ca2) - 1));</code></pre>
+
+          <h3>Part 1: find the digit at position p</h3>
+          <p>
+            In a normal language you'd write <code class="nw">l1.val</code>. CSS
+            can't follow a pointer. Instead, it checks <i>every</i> node and asks
+            "is this where the pointer is?". That gives 1 for the right one and 0
+            for the rest. Multiply each digit by its answer and add everything
+            up: the wrong nodes become 0, so only the digit at p is left.
+            Engineers call this a <b>multiplexer</b>. If p has run past the last
+            node, no node matches and the answer is 0, which is exactly "a list
+            that ended counts as 0".
+          </p>
+          <pre><code>/* the digit of l1 at pointer p, in snapshot 0 */
+--ea0: calc(
+    (1 - min(1, max((var(--p0)) - (0), (0) - (var(--p0))))) * var(--da0)
+  + (1 - min(1, max((var(--p0)) - (1), (1) - (var(--p0))))) * var(--da1)
+  + (1 - min(1, max((var(--p0)) - (2), (2) - (var(--p0))))) * var(--da2)
+    /* … 1 more term */
+);
+
+/* the same for l2 (--eb0), and for &quot;does a node exist here?&quot; (--na0, --nb0) */</code></pre>
+
+          <h3>Part 2: add the column</h3>
+          <pre><code>/* column sum: digit of l1 + digit of l2 + carry coming in */
+--s0: calc(var(--ea0) + var(--eb0) + var(--y0));
+
+/* carry out: 1 when the sum is 10 or more */
+--q0: clamp(0, var(--s0) - 9, 1);
+
+/* the digit to write: the sum minus 10 if we carried */
+--o0: calc(var(--s0) - 10 * var(--q0));</code></pre>
+          <p>
+            A column is at most 9 + 9 + 1 = 19, so the carry is only ever 0 or 1
+            and "sum minus 10 if carrying" is the exact last digit.
+          </p>
+
+          <h3>Part 3: work out the next snapshot</h3>
+          <pre><code>/* done? 1 when both lists have ended AND no carry is waiting */
+--x0: calc(1 - min(1, var(--na0) + var(--nb0) + var(--y0)));
+
+/* next pointer: move one node on, unless done */
+--p1: calc(var(--p0) + 1 - var(--x0));
+
+/* next carry: this column&#x27;s carry out, unless done */
+--y1: calc((1 - var(--x0)) * var(--q0));</code></pre>
+          <p><b>In plain words:</b></p>
+          <ul>
+            <li>
+              <code class="nw">--x0</code> is the "done" flag. It is 1 only when
+              both lists have ended and the carry is 0.
+            </li>
+            <li>The new pointer is the old one plus 1, unless we're done.</li>
+            <li>The new carry is this column's carry out, unless we're done.</li>
+          </ul>
+          <p>
+            Compare it with Python's <code>carry = s // 10</code> and
+            <code>l1 = l1.next</code>. Same meaning, written as maths.
+          </p>
+        </section>
+
+        <section id="c07">
+          <h2><span>07</span>Repeating: 6 snapshots</h2>
+
+          <p>
+            <b>The problem.</b> A loop means "take the result and feed it back
+            in". CSS refuses to do that. A variable can't be calculated from
+            itself:
+          </p>
+          <pre><code>/* what a loop would need: */
+.m { --y: calc(var(--y) + 1); }
+
+/* the browser sees --y depending on itself, calls it a cycle,
+   and throws the value away. Nothing happens. */</code></pre>
+          <p>
+            <b>The fix.</b> Don't loop. Write the step out many times in a
+            chain, where each copy takes the previous copy's answer. Snapshot 1
+            is calculated from snapshot 0, snapshot 2 from snapshot 1, and so
+            on:
+          </p>
+          <pre><code>.m {
+  --p0: 0;  --y0: 0;                   /* snapshot 0: the start  */
+  --p1: ...;  --y1: ...;                 /* snapshot 1: uses snapshot 0 */
+  --p2: ...;  --y2: ...;                 /* snapshot 2: uses snapshot 1 */
+  /* ... */
+  --p5: ...;  --y5: ...;                 /* snapshot 5: always &quot;done&quot; */
+}</code></pre>
+          <p>
+            <b>Why 6 is enough.</b> Every step moves the pointer one node
+            forward, and a list has at most 4 nodes. So there are at most 4
+            digit columns. A 5th step may be needed to write a leftover carry as
+            a new top digit. The carry can't carry again (it would be 1 + 0 + 0),
+            so snapshot 5 always finds nothing left. That's 5 steps plus the
+            starting snapshot is 6, with the last one always "done".
+          </p>
+          <p>
+            This is called <b>unrolling</b> a loop. Computer chips do the same
+            thing when they need speed.
+          </p>
+        </section>
+
+        <section id="c08">
+          <h2><span>08</span>The clock: an animation that counts</h2>
+
+          <p>
+            <b>The idea.</b> CSS animations normally slide things around or fade
+            them in. Here, one animates a number instead.
+            <code class="nw">--T</code> counts from 0 to 5, and
+            <code class="nw">steps()</code> makes it jump in whole numbers
+            instead of sliding through 0.5, 1.5 and so on.
+          </p>
+          <pre><code>/* count --T from 0 up to 5 */
+@keyframes clock { from { --T: 0; } to { --T: 5; } }
+
+/* run the count while &quot;Run&quot; is ticked: 6 seconds, 6 whole-number steps */
+#run:checked   ~ .m { animation: clock 6s steps(6, jump-none) forwards; }
+
+/* freeze it while &quot;Pause&quot; is ticked */
+#pause:checked ~ .m { animation-play-state: paused; }</code></pre>
+          <ul>
+            <li><b><code class="nw">6s</code></b>: the whole count takes 6 seconds.</li>
+            <li><b><code class="nw">steps(6, jump-none)</code></b>: show exactly 6 values, 0 to 5, so one per second.</li>
+            <li><b><code class="nw">forwards</code></b>: when it reaches 5, stay there instead of jumping back to 0.</li>
+            <li>
+              <b><code class="nw">#run:checked</code></b>: the clock only
+              exists while the Run checkbox is ticked. Unticking it (Reset)
+              throws the clock away. Ticking it starts a new one from 0. It begins unticked, so nothing runs until you press RUN.
+            </li>
+            <li><b><code class="nw">paused</code></b>: Pause freezes the clock wherever it is.</li>
+          </ul>
+          <p>
+            <b>Picking the snapshot to show.</b> It's the same "check every
+            option" trick as section 06. For each snapshot, ask "is the clock on
+            this one?" and keep only that snapshot's values:
+          </p>
+          <pre><code>/* pointer to show = p of the snapshot the clock is on */
+--Pm: calc(
+    (1 - min(1, max((var(--T)) - (0), (0) - (var(--T))))) * var(--p0)
+  + (1 - min(1, max((var(--T)) - (1), (1) - (var(--T))))) * var(--p1)
+  + (1 - min(1, max((var(--T)) - (2), (2) - (var(--T))))) * var(--p2)
+    /* … 3 more terms, one per snapshot */
+);
+/* the same for the carry, both digits, the sum, the output digit and the done flag */</code></pre>
+          <p>
+            All 6 snapshots are calculated the instant you change a digit. The
+            clock decides which one you see, so you can watch the answer
+            being built column by column.
+          </p>
+        </section>
+
+        <section id="c09">
+          <h2><span>09</span>Showing it on screen</h2>
+
+          <p>
+            <b>Printing numbers.</b> CSS can't directly write a variable as
+            text. But it has <b>counters</b>, a feature meant for numbering
+            lists (1, 2, 3). You can set a counter to any whole number and then
+            print it.
+          </p>
+          <pre><code>/* load the numbers into counters... */
+.stat { counter-reset: p var(--P)  y var(--Y)  s var(--S); }
+
+/* ...and print them */
+.s-y b::before { content: counter(y); }
+
+/* the digits in the cells */
+.cell         { counter-reset: ch var(--C); }
+.cell::before { content: counter(ch); }</code></pre>
+
+          <p>
+            <b>Digit or ∅?</b> Every cell holds two pieces of text on top of each
+            other: the digit, and a "∅" (or "·" in the sum row). Each one's
+            opacity is "does this node exist?" (1 or 0) or its opposite, so
+            exactly one is visible. Cells that don't exist are also dimmed.
+          </p>
+          <pre><code>.cell { display: grid; place-items: center; }
+.cell::before { content: counter(ch); grid-area: 1 / 1; opacity: var(--N); }
+.cell::after  { content: &quot;∅&quot;;         grid-area: 1 / 1; opacity: calc(1 - var(--N)); }</code></pre>
+
+          <p>
+            <b>Shading the nodes already added.</b> Each cell knows its own
+            position (<code class="nw">--j</code>) and asks "is the pointer past
+            me, and do I exist?", which gives 1 or 0. That answer is used as a
+            percentage in <code class="nw">color-mix()</code>: 100% black for 1,
+            0% black (so white) for 0. The dashed outline around the column being
+            added works the same way: it's 3 pixels thick when the answer is 1
+            and 0 pixels when it's 0.
+          </p>
+          <pre><code>.cell {
+  /* is the pointer past me, and do I exist? 1 or 0 */
+  --in: calc(clamp(0, var(--P) - var(--j), 1) * var(--N));
+
+  /* 1: black box with white digit, 0: white box with black digit */
+  background: color-mix(in srgb, #000 calc(var(--in) * 100%), #fff);
+  color:      color-mix(in srgb, #fff calc(var(--in) * 100%), #000);
+
+  /* is the pointer on my column, and not done? then a 3px dashed outline, else 0px */
+  outline: calc(var(--atr) * 3px) dashed #000;
+}</code></pre>
+
+          <p>
+            <b>Same drawing, two places.</b> The big tape and every row of the
+            trace table use the same rules. The only difference is which snapshot
+            they feed them: the big tape follows the clock, and each trace row is
+            fixed to its own snapshot.
+          </p>
+          <pre><code>/* the big tape: follow the clock */
+.live { --P: var(--Pm); --Y: var(--Ym); --S: var(--Sm); }
+
+&lt;!-- trace row 3: always show snapshot 3 --&gt;
+&lt;div class=&quot;row&quot; style=&quot;--P: var(--p3); --Y: var(--y3); --S: var(--s3)&quot;&gt; ... &lt;/div&gt;</code></pre>
+
+          <p>
+            <b>The answer line.</b> The answer <code class="nw">[7, 0, 8]</code>
+            is built from one piece of text per output digit. A digit whose step
+            never ran gets font size 0, so it takes up no room at all. That is
+            how a list of any length from 0 to 5 prints with no gaps.
+          </p>
+          <pre><code>&lt;span class=&quot;od c&quot; style=&quot;--vis: calc(1 - var(--x2)); counter-reset: d var(--o2)&quot;&gt;&lt;/span&gt;
+
+.answer .v span { font-size: calc(var(--vis) * 1em); }
+.od.c::before   { content: &quot;, &quot; counter(d); }</code></pre>
+
+          <p>
+            <b>Showing and hiding.</b> CSS can't calculate whether something
+            exists, but it can calculate its height or opacity. A trace row's
+            height is "1 or 0 times 32 pixels", so a hidden row is 0
+            pixels tall. It appears when the clock reaches it, as long as the
+            algorithm hadn't already finished. The rule sits in the row's own
+            <code class="nw">style</code> attribute:
+          </p>
+          <pre><code>&lt;!-- row 3 shows if the clock has reached 3 AND snapshot 2 wasn&#x27;t already done --&gt;
+&lt;div class=&quot;row&quot; style=&quot;--show: calc(clamp(0, var(--T) - 3 + 1, 1) * (1 - var(--x2)))&quot;&gt; ... &lt;/div&gt;
+
+/* 1 x 32px = visible, 0 x 32px = hidden */
+.row { height: calc(var(--show) * 32px); overflow: hidden; }</code></pre>
+        </section>
+
+        <section id="c10">
+          <h2><span>10</span>Buttons, tabs, and no jumping</h2>
+
+          <p>
+            <b>Buttons.</b> Every button here is a
+            <code class="nw">&lt;label&gt;</code> attached to a hidden checkbox.
+            Its text is swapped by checking whether that box is ticked:
+          </p>
+          <pre><code>&lt;input type=&quot;checkbox&quot; id=&quot;run&quot;&gt;   &lt;!-- not ticked: nothing runs until you press RUN --&gt;
+
+&lt;label for=&quot;run&quot;&gt;
+  &lt;span class=&quot;run-off&quot;&gt;RUN&lt;/span&gt;&lt;span class=&quot;run-on&quot;&gt;RESET&lt;/span&gt;
+&lt;/label&gt;
+
+/* hide both words, then show the one that matches the checkbox */
+.btn span { display: none; }
+#run:not(:checked) ~ .m .run-off,
+#run:checked       ~ .m .run-on { display: inline; }</code></pre>
+          <p>
+            <b>Tabs.</b> "Solution" and "Code" in the top bar are two radio
+            buttons, so only one can be chosen. The page that wasn't chosen gets
+            <code class="nw">display: none</code>, which hides it completely:
+          </p>
+          <pre><code>&lt;input type=&quot;radio&quot; name=&quot;tab&quot; id=&quot;tab1&quot; checked&gt;
+&lt;input type=&quot;radio&quot; name=&quot;tab&quot; id=&quot;tab2&quot;&gt;
+
+&lt;label for=&quot;tab1&quot;&gt;Solution&lt;/label&gt;
+&lt;label for=&quot;tab2&quot;&gt;Code&lt;/label&gt;
+
+/* hide whichever page is not chosen */
+#tab1:checked ~ .m .p2,
+#tab2:checked ~ .m .p1 { display: none; }</code></pre>
+          <p>
+            <b>Keeping the clock alive.</b> A hidden element's animation is
+            cancelled. So the clock sits on the outer wrapper around
+            <i>both</i> pages. That's why the machine keeps running while you
+            read this tab.
+          </p>
+          <p>
+            <b>No jumping to the top.</b> When you click a label, the browser
+            moves focus to its hidden input, and it scrolls the page to wherever
+            that input is. If the inputs sat at the top of the page, every click
+            would jump you back up. They use
+            <code class="nw">position: fixed</code>, which pins them to the
+            screen, so they're always already "in view" and the page stays put:
+          </p>
+          <pre><code>input[type=radio], input[type=checkbox] {
+  position: fixed; top: 0; left: 0;   /* pinned to the screen, so never &quot;off screen&quot; */
+  opacity: 0;                         /* invisible */
+  pointer-events: none;               /* can&#x27;t be clicked directly, only through labels */
+}</code></pre>
+        </section>
+
+        <section id="c11">
+          <h2><span>11</span>Things to watch out for</h2>
+
+          <dl>
+            <dt>Reading past the end of a list.</dt>
+            <dd>
+              When the pointer is beyond a list's last node, the multiplexer
+              finds no match and gives 0. That is exactly what the algorithm
+              wants: a finished list adds 0. No crash and no special case. The
+              dotted "end" box on each list is there so the
+              <code class="nw">p</code> marker has somewhere to point.
+            </dd>
+            <dt>∅ in the middle.</dt>
+            <dd>
+              If you set a node to ∅ and leave digits after it, those digits are
+              ignored: a list ends at its first ∅. That's why each node's
+              "exists" flag is multiplied by the one before it. The ignored
+              nodes are drawn as ∅ so you can see it.
+            </dd>
+            <dt>Zero is a digit, not nothing.</dt>
+            <dd>
+              Radios store digit + 1, so a stored 1 means the digit 0, and a
+              stored 0 means "no node". Without that, a list like [0] would look
+              empty.
+            </dd>
+            <dt>Empty lists.</dt>
+            <dd>
+              LeetCode never gives empty lists. Here, if both lists are empty
+              the loop never runs and the answer is <code class="nw">[]</code>.
+            </dd>
+            <dt>Whole numbers only.</dt>
+            <dd>
+              The "equal?" trick relies on two different whole numbers being at
+              least 1 apart. With fractions like 2.5, it would give
+              half-answers.
+            </dd>
+            <dt>Counting the steps.</dt>
+            <dd>
+              "Finished in 3 steps" comes from adding up "not done yet" (1 or 0)
+              across all 6 snapshots.
+            </dd>
+            <dt>Fixed size.</dt>
+            <dd>
+              Everything is built for lists of at most 4 digits. Longer lists
+              need more radios and more snapshots. LeetCode allows 100 digits,
+              which would need far too much CSS to be practical.
+            </dd>
+            <dt>Browser support.</dt>
+            <dd>
+              It uses newer CSS features, so it needs a browser from 2024 or
+              later: Chrome, Edge, Safari or Firefox.
+            </dd>
+          </dl>
+        </section>
+
+      </div>
+    </main>
+  </body>
+</html>
